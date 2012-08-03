@@ -15,4 +15,4 @@ MEPs are used to track the progress of larger changes to matplotlib that are not
 
 New MEPs should be created based on the [[MEPTemplate]].
 
-- [[MEP8]]: Improve `PEP8 <http://www.python.org/dev/peps/pep-0008/>`_ compliance.
+- *Discussion* [[MEP8]]: Improve `PEP8 <http://www.python.org/dev/peps/pep-0008/>`_ compliance.
