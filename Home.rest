@@ -13,6 +13,6 @@ matplotlib enhancement proposals (MEPs)
 
 MEPs are used to track the progress of larger changes to matplotlib that are not easily encapsulated into a single pull request.
 
-New MEPs should be created based on the `MEPTemplate`_.
+New MEPs should be created based on the [[MEPTemplate]].
 
-- `MEP8`_: Improve `PEP8 <http://www.python.org/dev/peps/pep-0008/>`_ compliance.
+- [[MEP8]]: Improve `PEP8 <http://www.python.org/dev/peps/pep-0008/>`_ compliance.
