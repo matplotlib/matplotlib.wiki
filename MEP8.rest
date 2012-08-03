@@ -28,7 +28,9 @@ For the most part, class/function/variable naming follows PEP8, but it wouldn't 
 Implementation
 --------------
 
-The implementation should be fairly mechanical: running the pep8 tool over the code and fixing where appropriate.  
+The implementation should be fairly mechanical: running the pep8 tool over the code and fixing where appropriate.
+
+This should be merged in after the 2.0 release, since the changes will likely make merging any pending pull requests more difficult.
 
 Backward compatibility
 ----------------------
