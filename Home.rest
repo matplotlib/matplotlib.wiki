@@ -7,3 +7,12 @@ The matplotlib development calendar
 Important dates in matplotlib development are managed on a Google Calendar.  Use the links below to subscribe.
   
 `XML <https://www.google.com/calendar/feeds/79hk8jhvlks8jn8ds4ri1e6q4g%40group.calendar.google.com/public/basic>`_, `iCal <https://www.google.com/calendar/ical/79hk8jhvlks8jn8ds4ri1e6q4g%40group.calendar.google.com/public/basic.ics>`_, `HTML <https://www.google.com/calendar/embed?src=79hk8jhvlks8jn8ds4ri1e6q4g%40group.calendar.google.com&ctz=America/New_York>`_.
+
+matplotlib enhancement proposals (MEPs)
+---------------------------------------
+
+MEPs are used to track the progress of larger changes to matplotlib that are not easily encapsulated into a single pull request.
+
+New MEPs should be created based on the `MEPTemplate`_.
+
+- `MEP8`_: Improve `PEP8 <http://www.python.org/dev/peps/pep-0008/>`_ compliance.
