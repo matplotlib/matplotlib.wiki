@@ -11,9 +11,9 @@ Status
 
 MEPs go through a number of phases in their lifetime:
 
-- **In discussion**: The MEP is being actively discussed on the mailing list and it is being improved by its author.  The mailing list discussion of the MEP should include the MEP number (MEPxxx) in the subject line so they can be easily related to the MEP.
+- **Discussion**: The MEP is being actively discussed on the mailing list and it is being improved by its author.  The mailing list discussion of the MEP should include the MEP number (MEPxxx) in the subject line so they can be easily related to the MEP.
 
-- **In progress**: Consensus was reached on the mailing list and implementation work has begun.
+- **Progress**: Consensus was reached on the mailing list and implementation work has begun.
 
 - **Completed**: The implementation has been merged into master.
 
