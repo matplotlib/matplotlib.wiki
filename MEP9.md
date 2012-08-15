@@ -1,10 +1,3 @@
-.. contents:: Table of Contents
-
-.. author:: Daniel Hyams
-
-.. date:: August 15, 2012
-
-
 Status
 ------
 
@@ -13,7 +6,7 @@ Discussion
 Branches and Pull requests
 --------------------------
 
-No branches or pull requests as of late.
+No branches or pull requests yet.
 
 Abstract
 --------
@@ -35,13 +28,10 @@ The current MEP also includes grab handles for resizing artists, and appropriate
 
 Implementation
 --------------
-
 * Add appropriate methods to the "tree" of artists so that the interactivity manager has a consistent interface for the interactivity manager to deal with.  The proposed methods to add to the artists, if they are to support interactivity, are:
-
-** get_pixel_position_ll(self): get the pixel position of the lower left corner of the artist's bounding box
-** get_pixel_size(self): get the size of the artist's bounding box, in pixels
-** set_pixel_position_and_size(self,x,y,dx,dy): set the new size of the artist, such that it fits within the specified bounding box.
-
+    * get_pixel_position_ll(self): get the pixel position of the lower left corner of the artist's bounding box
+    * get_pixel_size(self): get the size of the artist's bounding box, in pixels
+    * set_pixel_position_and_size(self,x,y,dx,dy): set the new size of the artist, such that it fits within the specified bounding box.
 * add capability to the backends to 1) provide cursors, since these are needed for visual indication of moving/resizing, and 2) provide a function that gets the current mouse position
 * Implement the manager.  This has already been done privately (by dhyams) as a mixin, and has been tested quite a bit.  The goal would be to move the functionality of the manager into the artists so that it is in matplotlib properly, and not as a "monkey patch" as I currently have it coded.
 
