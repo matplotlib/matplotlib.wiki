@@ -17,6 +17,8 @@ The goal is to be able to interact with matplotlib artists in a very similar way
 
 This code to do this has already been privately implemented and tested, and would need to be migrated from its current "mixin" status, to a bona-fide part of matplotlib.
 
+The end result would have to have four new keywords available to matplotlib.artist.Artist: moveable, resizeable, selectable, and highlightable.  Setting any one of these keywords to True would activate interactivity for that artist.
+
 Detailed description
 --------------------
 
