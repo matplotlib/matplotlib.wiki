@@ -1,4 +1,6 @@
-
+Title
+------
+Add a global manager for all user interactivity with artists; make any artist resizeable, moveable, highlightable, and selectable as desired by the user.
 
 Status
 ------
