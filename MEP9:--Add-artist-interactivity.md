@@ -40,8 +40,8 @@ Implementation
 * Implement the manager.  This has already been done privately (by dhyams) as a mixin, and has been tested quite a bit.  The goal would be to move the functionality of the manager into the artists so that it is in matplotlib properly, and not as a "monkey patch" as I currently have it coded.
 
 
-Current summary of the mixin
------------------------------
+
+## Current summary of the mixin
 
 (Note that this mixin is for now just private code, but can be added to a branch obviously)
 
