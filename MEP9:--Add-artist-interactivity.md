@@ -4,18 +4,18 @@ Add a global manager for all user interactivity with artists; make any artist re
 
 Status
 ------
-
-Discussion
+**Discussion**
 
 Branches and Pull requests
 --------------------------
-
 No branches or pull requests yet.
 
 Abstract
 --------
 
 The goal is to be able to interact with matplotlib artists in a very similar way as drawing programs do.  When appropriate, the user should be able to move, resize, or select an artist that is already on the canvas.  Of course, the script writer is ultimately in control of whether an artist is able to be interacted with, or whether it is static.
+
+This code to do this has already been privately implemented and tested, and would need to be migrated from its current "mixin" status, to a bona-fide part of matplotlib.
 
 Detailed description
 --------------------
