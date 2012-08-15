@@ -54,7 +54,7 @@ Mixin class to make any generic object that is drawn on a matplotlib canvas move
 * moveable
 * resizeable
     
-To be moveable (draggable), the object that is the target of the mixin must support the following protocols:
+To be moveable (draggable) or resizeable, the object that is the target of the mixin must support the following protocols:
 
 * get_pixel_position_ll(self)
 * get_pixel_size(self)
