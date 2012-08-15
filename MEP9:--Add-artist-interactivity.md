@@ -41,7 +41,8 @@ Implementation
 
 
 
-## Current summary of the mixin
+Current summary of the mixin
+---------------------------------
 
 (Note that this mixin is for now just private code, but can be added to a branch obviously)
 
