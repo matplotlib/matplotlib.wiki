@@ -15,18 +15,20 @@ Abstract
 
 The goal is to be able to interact with matplotlib artists in a very similar way as drawing programs do.  When appropriate, the user should be able to move, resize, or select an artist that is already on the canvas.  Of course, the script writer is ultimately in control of whether an artist is able to be interacted with, or whether it is static.
 
-This code to do this has already been privately implemented and tested, and would need to be migrated from its current "mixin" status, to a bona-fide part of matplotlib.
+This code to do this has already been privately implemented and tested, and would need to be migrated from its current "mixin" implementation, to a bona-fide part of matplotlib.
 
-The end result would have to have four new keywords available to matplotlib.artist.Artist: moveable, resizeable, selectable, and highlightable.  Setting any one of these keywords to True would activate interactivity for that artist.
+The end result would be to have four new keywords available to matplotlib.artist.Artist: _moveable_, _resizeable_, _selectable_, and _highlightable_.  Setting any one of these keywords to True would activate interactivity for that artist.
+
+In effect, this MEP is a logical extension of event handling in matplotlib; matplotlib already supports "low level" interactions like left mouse presses, a key press, or similar.  The MEP extends the support to the logical level, where callbacks are performed on the artists when certain interactive gestures from the user are detected.
 
 Detailed description
 --------------------
 
 This new functionality would be used to allow the end-user to better interact with the graph.  Many times, a graph is almost what the user wants, but a small repositioning and/or resizing of components is necessary.  Rather than force the user to go back to the script to trial-and-error the location, and simple drag and drop would be appropriate.
 
-Also, this would better support applications that use matplotlib; here, the end-user has no reasonable access or desire to edit the underlying source in order to fine-tune a plot.  Here, if matplotlib offered the capability, one could move or resize artists on the canvas to suit their needs.  Also, the user should be able to highlight (with a mouse over) and artist, and select it with a double-click, if the application supports that sort of thing.   In this MEP, we also want to support the highlighting and selection natively; it is up to application to handle what happens when the artist is selected.  A typical handling would be to display a dialog to edit the properties of the artist.
+Also, this would better support applications that use matplotlib; here, the end-user has no reasonable access or desire to edit the underlying source in order to fine-tune a plot.  Here, if matplotlib offered the capability, one could move or resize artists on the canvas to suit their needs.  Also, the user should be able to highlight (with a mouse over) an artist, and select it with a double-click, if the application supports that sort of thing.   In this MEP, we also want to support the highlighting and selection natively; it is up to application to handle what happens when the artist is selected.  A typical handling would be to display a dialog to edit the properties of the artist.
 
-In the future, as well (this is not part of this MEP), matplotlib could offer backend-specific property dialogs for each artist, which are raised on artist selection.
+In the future, as well (this is not part of this MEP), matplotlib could offer backend-specific property dialogs for each artist, which are raised on artist selection.  This MEP would be a necessary stepping stone for that sort of capability.
 
 There are currently a few interactive capabilities in matplotlib (e.g. legend.draggable()), but they tend to be scattered and are not available for all artists.  This MEP seeks to unify the interactive interface and make it work for all artists.
 
