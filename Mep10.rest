@@ -84,6 +84,11 @@ Examples linking to relevant documenation
 
 The examples, while helpful at illustrating how to use a feature, do not link back to the relevant docstrings.  This could be addressed by adding module-level docstrings to the examples, and then including that docstring in the parsed content on the example page.  These docstrings could easily include references to any other part of the documentation.
 
+Documentation using help() vs a browser
+''''''''''''''''''''''
+
+Using Sphinx markup in the source allows for good-looking docs in your browser, but the markup also makes the raw text returned using help() look terrible. One of the aims of improving the docstrings should be to make both methods of accessing the docs look good.
+
 Implementation
 --------------
 
