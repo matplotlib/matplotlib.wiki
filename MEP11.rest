@@ -25,6 +25,8 @@ Abstract
 
 One of the goals of matplotlib has been to keep it as easy to install as possible.  To that end, some third-party dependencies are included in the source tree and, under certain circumstances, installed alongside matplotlib.  This MEP aims to resolve some problems with that approach, bring some consistency, while continuing to make installation convenient.
 
+At the time that was initially done, `setuptools`, `easy_install` and `PyPI` were not mature enough to be relied on.  However, at present, we should be able to safely leverage the "modern" versions of those tools, `distribute` and `pip`. 
+
 While matplotlib has dependencies on both Python libraries and C/C++ libraries, this MEP addresses only the Python libraries so as to not confuse the issue.  C libraries represent a larger and mostly orthogonal set of problems.
 
 Detailed description
@@ -33,10 +35,10 @@ Detailed description
 matplotlib depends on the following third-party Python libraries:
 
    - Numpy
-   - dateutil
-   - pytz
-   - six
-   - pyparsing
+   - dateutil (pure Python)
+   - pytz (pure Python)
+   - six -- required by dateutil (pure Python)
+   - pyparsing (pure Python)
    - PIL (optional)
    - GUI frameworks: pygtk, gobject, tkinter, PySide, PyQt4, wx (all optional, but one is required for an interactive GUI)
 
@@ -71,7 +73,7 @@ Third-party dependencies are downloaded and installed from their canonical locat
 Implementation
 --------------
 
-For installing from source, and assuming the user has all of the C-level compilers and dependencies, this can be accomplished fairly easily using `distribute` and following the instructions `here <http://packages.python.org/distribute/>`_.  The only anticipated change to the matplotlib library code will be to import `pyparsing` from the top-level namespace rather than from within matplotlib.
+For installing from source, and assuming the user has all of the C-level compilers and dependencies, this can be accomplished fairly easily using `distribute` and following the instructions `here <http://packages.python.org/distribute/>`_.  The only anticipated change to the matplotlib library code will be to import `pyparsing` from the top-level namespace rather than from within matplotlib.  Note that `distribute` will also allow us to remove the direct dependency on `six`, since it is, strictly speaking, only a direct dependency of `dateutil`.
 
 For binary installations, there are a number of alternatives (here ordered from best/hardest to worst/easiest):
 
