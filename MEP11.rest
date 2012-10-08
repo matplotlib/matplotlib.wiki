@@ -68,7 +68,9 @@ Maintaining these packages in the matplotlib tree and making sure they are up-to
 Desired behavior
 ````````````````
 
-Third-party dependencies are downloaded and installed from their canonical locations by leveraging `pip`, `distribute` and `PyPI`.  
+Third-party dependencies are downloaded and installed from their canonical locations by leveraging `pip`, `distribute` and `PyPI`.
+
+`dateutil`, `pytz`, and `pyparsing` should be made into optional dependencies -- though obviously some features would fail if they aren't installed.  This will allow the user to decide whether they want to bother installing a particular feature.
 
 Implementation
 --------------
