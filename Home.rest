@@ -19,3 +19,4 @@ New MEPs should be created based on the [[MEPTemplate]].
 - *Discussion* [[MEP9]]: Add a global manager for all user interactivity with artists; make any artist resizeable, moveable, highlightable, and selectable as desired by the user.
 - *Discussion* [[MEP10]]: Modernize documentation.
 - *Discussion* [[MEP11]]: Improve third-party dependency resolution.
+- *Discussion* [[MEP12]]: Reorganize example gallery and clean up examples.
