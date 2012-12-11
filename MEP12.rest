@@ -116,7 +116,7 @@ a finer-grained classification; for example:
 
 See the following mailing list thread for more discussion on gallery
 organization: [3]_. Also, here are a couple of alternate plot galleries for
-comparison/inspiration: [4]_, [5]_.
+comparison/inspiration: [4]_, [5]_, [6]_.
 
 
 Tags
@@ -135,3 +135,4 @@ navigate the gallery. Thus, tags are complementary to this reorganization.
 .. [3] http://matplotlib.1069221.n5.nabble.com/Matplotlib-gallery-td762.html#a33379091
 .. [4] http://www.loria.fr/~rougier/teaching/matplotlib/
 .. [5] http://www.gigawiz.com/aagraphs.html
+.. [6] http://www.loria.fr/~rougier/coding/gallery/
