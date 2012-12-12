@@ -1,3 +1,4 @@
+
 .. contents:: Table of Contents
 
 .. author:: Tony S Yu
@@ -28,7 +29,7 @@ clarity.
 Detailed description
 ====================
 
-The matplotlib gallery was recently setup to split examples up into sections.
+The matplotlib gallery was recently set up to split examples up into sections.
 As discussed in that PR [1]_, the current example sections (``api``,
 ``pylab_examples``) aren't terribly useful to users: New sections in the
 gallery would help users find relevant examples.
@@ -36,8 +37,7 @@ gallery would help users find relevant examples.
 These sections would also guide a cleanup of the examples: Initially, all the
 current examples would remain and be listed under their current directories.
 Over time, these examples could be cleaned up and moved into one of the new
-sections. The old examples could then either be deleted or shoved in some dark
-corner for posterity.
+sections.
 
 This process allows users to easily identify examples that need to be cleaned
 up; i.e. anything in the ``api`` and ``pylab_examples`` directories.
@@ -82,22 +82,32 @@ above. "Clean-up" should involve:
 * Commented-out code should be removed.
 * Add introductory sentence or paragraph in the main docstring.
 * Replace uses of ``pylab`` interface with ``pyplot`` (+ ``numpy``, etc.).
-* Each example should focus on a specific feature (which should be described in
-  the docstring); tweaking unrelated to that feature should be removed. (This
-  excludes examples in the ``showcase`` section, which will show more
-  "polished" plots.)
-* One figure per example file? (or maybe just display one figure in the
-  gallery?)
+* Each example should focus on a specific feature (excluding ``showcase``
+  examples, which will show more "polished" plots). Tweaking unrelated to that
+  feature should be removed.
 
 Use of ``pylab`` should be demonstrated/discussed on a dedicated help page
 instead of the gallery examples.
+
+Additional suggestions
+......................
+
+* Rename the example to clarify it's purpose. For example, the most basic
+  demo of ``imshow`` might be ``imshow_demo.py``, and one demonstrating
+  different interpolation settings would be ``imshow_demo_interpolation.py``
+  (*not* ``imshow_demo2.py``).
+* Split up examples that try to do too much.
+* Delete examples that don't show anything new.
+* Some examples exercise esoteric features for unit testing. These tweaks
+  should be moved out of the gallery to an example in the ``unit`` directory
+  located in the root directory of the package.
 
 
 Backward compatibility
 ======================
 
-Since clean-up could drastically change the displayed plot, it *may* be
-worthwhile to store the original example in an alternate gallery.
+The website for each Matplotlib version is readily accessible, so users who
+want to refer to old examples can still do so.
 
 
 Alternatives
