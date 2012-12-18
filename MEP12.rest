@@ -106,7 +106,13 @@ Additional suggestions
 
       import matplotlib.pyplot as plt
 
+  Avoid importing specific functions from these modules (e.g. ``from numpy import sin``)
 * Use ``plt.subplots`` (note trailing "s") in preference over ``plt.subplot``.
+* Remove shebang line, e.g.:
+
+      #!/usr/bin/env python
+
+
 
 Backward compatibility
 ======================
