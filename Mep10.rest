@@ -77,7 +77,7 @@ These tables should be moved to docstrings on functions whose only purpose is fo
 autosummary extension
 '''''''''''''''''''''
 
-The Sphinx autosummary extension should be used to generate summary tables, that link to separate pages of documentation.   Some classes that have many methods (e.g. `Axes.axes) should be documented with one method per page, whereas smaller classes should have all of their methods together. 
+The Sphinx autosummary extension should be used to generate summary tables, that link to separate pages of documentation.   Some classes that have many methods (e.g. `Axes.axes`) should be documented with one method per page, whereas smaller classes should have all of their methods together. 
 
 Examples linking to relevant documenation
 '''''''''''''''''''''''''''''''''''''''''
