@@ -41,7 +41,7 @@ Most of the docstrings in matplotlib use explicit "roles" when linking to other 
 Overriding signatures
 '''''''''''''''''''''
 
-Many methods in matplotlib use the ``*args`` and ``**kwargs`` syntax to dynamically handle the keyword arguments that are accepted by the function, or to delegate on to another function.  This, however, is often not useful as a signature in the documenation.  For this reason, many matplotlib methods include something like::
+Many methods in matplotlib use the ``*args`` and ``**kwargs`` syntax to dynamically handle the keyword arguments that are accepted by the function, or to delegate on to another function.  This, however, is often not useful as a signature in the documentation.  For this reason, many matplotlib methods include something like::
 
     def annotate(self, *args, **kwargs):
         """
