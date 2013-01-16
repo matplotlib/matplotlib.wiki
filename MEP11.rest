@@ -9,7 +9,7 @@ This MEP attempts to improve the way in which third-party dependencies in matplo
 Status
 ------
 
-**Discussion**
+**Completed** -- needs to be merged
 
 Branches and Pull requests
 --------------------------
