@@ -7,7 +7,7 @@
 Status
 ------
 
-**Implementation**
+**Progress**
 
 Targetted for 1.3
 
