@@ -17,17 +17,18 @@ None
 Abstract
 --------
 
-Wrap all of the matplotlib set_ and get_ methods with python properties, allowing them to be read and written like class attributes.
+Wrap all of the matplotlib getter and setter methods with python `properties
+<http://docs.python.org/2/library/functions.html#property>`_, allowing them to be read and written like class attributes.
 
 Detailed description
 --------------------
 
-Currently matplotlib uses set_ and get_ functions for reading and writing data related to classes.  However, since 2.6 python supports properties, which allow such setter and getter functions to be accessed as though they were attributes.  This proposal would implement all existing set_ and get_ methods as attributes.
+Currently matplotlib uses getter and setter functions (usually prefixed with get\_ and set\_, respectively) for reading and writing data related to classes.  However, since 2.6 python supports properties, which allow such setter and getter functions to be accessed as though they were attributes.  This proposal would implement all existing setter and getter methods as properties.
 
 Implementation
 --------------
 
-1. All existing getter and setter methods will need to have two aliases, one with the get_ or set_ prefix and one without.  Getter methods that currently lack prefixes should be recording in a text file.
+1. All existing getter and setter methods will need to have two aliases, one with the get\_ or set\_ prefix and one without.  Getter methods that currently lack prefixes should be recording in a text file.
 2. Classes should be reorganized so setter and getter methods are sequential in the code, with getter methods first.
 3. Property decorators will be added to the setter and getter methods without the prefix.  Those with the prefix will be marked as deprecated.
 4. Docstrings will need to be rewritten so the getter with the prefix has the current docstring and the getter without the prefix has a generic docstring appropriate for an attribute.
@@ -42,7 +43,7 @@ Only the following steps must be done in the same release: 3, 4, and 5.  All oth
 Backward compatibility
 ----------------------
 
-All existing getter methods that do not have a prefix (such as get_) will need to be changed from function calls to attribute access.  In most cases this will only require removing the parenthesis.
+All existing getter methods that do not have a prefix (such as get\_) will need to be changed from function calls to attribute access.  In most cases this will only require removing the parenthesis.
 
 Alternatives
 ------------
