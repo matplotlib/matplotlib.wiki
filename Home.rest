@@ -17,6 +17,6 @@ New MEPs should be created based on the [[MEPTemplate]].
 
 - *Discussion* [[MEP8]]: Improve `PEP8 <http://www.python.org/dev/peps/pep-0008/>`_ compliance.
 - *Discussion* [[MEP9]]: Add a global manager for all user interactivity with artists; make any artist resizeable, moveable, highlightable, and selectable as desired by the user.
-- *Discussion* [[MEP10]]: Modernize documentation.
-- *Discussion* [[MEP11]]: Improve third-party dependency resolution.
-- *Discussion* [[MEP12]]: Reorganize example gallery and clean up examples.
+- *Progress* 1.3 [[MEP10]]: Modernize documentation.
+- *Completed* 1.3 [[MEP11]]: Improve third-party dependency resolution.
+- *Progress* 1.3 [[MEP12]]: Reorganize example gallery and clean up examples.
