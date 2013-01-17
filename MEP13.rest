@@ -59,24 +59,30 @@ axes.Axes.get_xlim/set_xlim and get_autoscalex_on/set_autoscalex_on
 Current implementation: ::
 
     [left, right] = axes.Axes.get_xlim()
+    auto = axes.Axes.get_autoscalex_on()
+    
     axes.Axes.set_xlim(left=left, right=right, emit=emit, auto=auto)
     axes.Axes.set_xlim(left=left, right=None, emit=emit, auto=auto)
     axes.Axes.set_xlim(left=None, right=right, emit=emit, auto=auto)
     axes.Axes.set_xlim(left=left, emit=emit, auto=auto)
     axes.Axes.set_xlim(right=right, emit=emit, auto=auto)
-    auto = axes.Axes.get_autoscalex_on()
+    [left, right] = axes.Axes.set_xlim(left=left, right=right, emit=emit, auto=auto)
+    
     axes.Axes.set_autoscalex_on(auto)
 
 New implementation: ::
 
     [left, right] = axes.Axes.axes_xlim
     auto = axes.Axes.autoscalex_on
+    
     axes.Axes.axes_xlim = [left, right]
     axes.Axes.axes_xlim = [left, None]
     axes.Axes.axes_xlim = [None, right]
     axes.Axes.axes_xlim[0] = left
     axes.Axes.axes_xlim[1] = right
+    
     axes.Axes.autoscalex_on = auto
+    
     axes.Axes.emit_xlim = emit
 
 axes.Axes.get_title/set_title
@@ -84,17 +90,22 @@ axes.Axes.get_title/set_title
 
 Current implementation: ::
 
-    label = axes.Axes.get_title()
-    axes.Axes.set_title(label, fontdict=None, **kwargs)
+    string = axes.Axes.get_title()
+    axes.Axes.set_title(string, fontdict=fontdict, **kwargs)
 
 New implementation: ::
 
-    label = axes.Axes.title
-    textobj = axes.Axes.title_text
-    textobj.attribute = attribute
-    textobj.fontdict = fontdict
-    axes.Axes.title = label
-    axes.Axes.title = textobj
+    string = axes.Axes.title
+    string = axes.Axes.title_text.text
+    
+    text.Text = axes.Axes.title_text
+    text.Text.<any attribute> = attribute
+    text.Text.fontdict = fontdict
+    
+    axes.Axes.title = string
+    axes.Axes.title = text.Text
+    axes.Axes.title_text = string
+    axes.Axes.title_text = text.Text
 
 Alternatives
 ------------
