@@ -50,8 +50,25 @@ setter and getter methods that have additional optional arguments will need to h
 
 Cases where the setter returns a value will need to be changed to using the setter followed by the getter.
 
+Cases where there are set_ATTR_on() and set_ATTR_off() methods will be changed to ATTR_on properties.
+
 Examples
 --------
+
+axes.Axes.set_axis_off/set_axis_on
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Current implementation: ::
+
+   axes.Axes.set_axis_off()
+   axes.Axes.set_axis_on()
+
+New implementation: ::
+   
+   True = axes.Axes.axis_on
+   False = axes.Axes.axis_on
+   axes.Axes.axis_on = True
+   axes.Axes.axis_on = False
 
 axes.Axes.get_xlim/set_xlim and get_autoscalex_on/set_autoscalex_on
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -61,12 +78,11 @@ Current implementation: ::
     [left, right] = axes.Axes.get_xlim()
     auto = axes.Axes.get_autoscalex_on()
     
-    axes.Axes.set_xlim(left=left, right=right, emit=emit, auto=auto)
-    axes.Axes.set_xlim(left=left, right=None, emit=emit, auto=auto)
-    axes.Axes.set_xlim(left=None, right=right, emit=emit, auto=auto)
-    axes.Axes.set_xlim(left=left, emit=emit, auto=auto)
-    axes.Axes.set_xlim(right=right, emit=emit, auto=auto)
     [left, right] = axes.Axes.set_xlim(left=left, right=right, emit=emit, auto=auto)
+    [left, right] = axes.Axes.set_xlim(left=left, right=None, emit=emit, auto=auto)
+    [left, right] = axes.Axes.set_xlim(left=None, right=right, emit=emit, auto=auto)
+    [left, right] = axes.Axes.set_xlim(left=left, emit=emit, auto=auto)
+    [left, right] = axes.Axes.set_xlim(right=right, emit=emit, auto=auto)
     
     axes.Axes.set_autoscalex_on(auto)
 
@@ -99,13 +115,34 @@ New implementation: ::
     string = axes.Axes.title_text.text
     
     text.Text = axes.Axes.title_text
-    text.Text.<any attribute> = attribute
+    text.Text.<attribute> = attribute
     text.Text.fontdict = fontdict
     
     axes.Axes.title = string
     axes.Axes.title = text.Text
     axes.Axes.title_text = string
     axes.Axes.title_text = text.Text
+
+axes.Axes.get_xticklabels/set_xticklabels
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Current implementation: ::
+
+   [text.Text] = axes.Axes.get_xticklabels()
+   [text.Text] = axes.Axes.get_xticklabels(minor=False)
+   [text.Text] = axes.Axes.get_xticklabels(minor=True)
+   [text.Text] = axes.Axes.([string], fontdict=None, **kwargs)
+   [text.Text] = axes.Axes.([string], fontdict=None, minor=False, **kwargs)
+   [text.Text] = axes.Axes.([string], fontdict=None, minor=True, **kwargs)
+
+New implementation: ::
+   
+   [text.Text] = axes.Axes.xticklabels
+   [text.Text] = axes.Axes.xminorticklabels
+   axes.Axes.xticklabels = [string]
+   axes.Axes.xminorticklabels = [string]
+   axes.Axes.xticklabels = [text.Text]
+   axes.Axes.xminorticklabels = [text.Text]
 
 Alternatives
 ------------
