@@ -5,6 +5,7 @@ Participants who can not physically be in Austin, TX but want to participate rem
 Participants
 ------------
 - @mdboom Michael Droettboom -- in person
+- @pelson Philip Elson -- in person (funding pending)
 
 Sprint ideas
 ------------
