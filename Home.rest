@@ -21,3 +21,8 @@ New MEPs should be created based on the [[MEPTemplate]].
 - *Completed* 1.3 [[MEP11]]: Improve third-party dependency resolution.
 - *Progress* 1.3 [[MEP12]]: Reorganize example gallery and clean up examples.
 - *Discussion* [[MEP13]]: Use python properties
+
+Meetings and Sprints
+--------------------
+
+[[SciPy 2013]]
