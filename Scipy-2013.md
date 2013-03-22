@@ -6,6 +6,7 @@ Participants
 ------------
 - @mdboom Michael Droettboom -- in person
 - @pelson Philip Elson -- in person (funding pending)
+- @ivanov Paul Ivanov -- in person (splitting time with @ipython)
 
 Sprint ideas
 ------------
