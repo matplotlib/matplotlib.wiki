@@ -7,6 +7,7 @@ Participants
 - @mdboom Michael Droettboom -- in person
 - @pelson Philip Elson -- in person (funding pending)
 - @ivanov Paul Ivanov -- in person (splitting time with @ipython)
+- @dmcdougall Damon McDougall -- funding confirmed; I'll be there in person
 
 Sprint ideas
 ------------
