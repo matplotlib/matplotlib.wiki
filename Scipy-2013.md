@@ -5,7 +5,7 @@ Participants who can not physically be in Austin, TX but want to participate rem
 Participants
 ------------
 - @mdboom Michael Droettboom -- in person
-- @pelson Philip Elson -- in person (funding pending)
+- @pelson Philip Elson -- in person
 - @ivanov Paul Ivanov -- in person (splitting time with @ipython)
 - @dmcdougall Damon McDougall -- funding confirmed; I'll be there in person
 - @tacaswell Thomas Caswell -- remote
