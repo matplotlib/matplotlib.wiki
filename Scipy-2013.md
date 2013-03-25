@@ -12,7 +12,12 @@ Participants
 
 Sprint ideas
 ------------
+
+
 - Continue cleanup and reorganization of examples (suggested by @mdboom & @pelson)
 - Pulling together ideas for a geometry manager (ticket: #1109)  (suggested by @pelson)
 - Towards an interactive property editor for figures (suggested by @pelson)
+- Design & implement color cycling for lines/scatter (ticket: #449) (suggested by @pelson)
 
+
+Note: Some of the MEP Needed issues are a good source of ideas. https://github.com/matplotlib/matplotlib/issues?labels=MEP+needed&page=1&state=open
