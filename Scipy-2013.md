@@ -12,4 +12,7 @@ Participants
 
 Sprint ideas
 ------------
-- Continue cleanup and reorganization of examples
+- Continue cleanup and reorganization of examples (suggested by @mdboom & @pelson)
+- Pulling together ideas for a geometry manager (ticket: #1109)  (suggested by @pelson)
+- Towards an interactive property editor for figures (suggested by @pelson)
+
