@@ -8,7 +8,6 @@ Participants
 - @pelson Philip Elson -- in person
 - @ivanov Paul Ivanov -- in person (splitting time with @ipython)
 - @dmcdougall Damon McDougall -- funding confirmed; I'll be there in person
-- @tacaswell Thomas Caswell -- remote
 - @NelleV -- in person
 
 Sprint ideas
