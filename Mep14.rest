@@ -106,10 +106,10 @@ The text mode is currently set by a global rcParam ("text.usetex") so it's eithe
 Implementation
 --------------
 
-A concept of a "text backend" will be introduced.  Each text backend will implement three classes.  The `TextFont` interface will represent text for a given set of font properties.  It isn't necessarily limited to a single font file -- if the layout engine supports rich text, it may handle a number of font files in a family.  Given a `TextFont` instance, the user can get a `TextLayout` instance, which represents the layout for a given string of text in a given font.  From a `TextLayout`, an iterator over `TextSpans` is returned so the backend can output raw editable text using as few spans as possible.  If the backend would rather get individual characters, they can be obtained from the `TextSpan` instance.
+A concept of a "text backend" will be introduced.  Each text backend will implement a number of abstract classes.  The `TextFont` interface will represent text for a given set of font properties.  It isn't necessarily limited to a single font file -- if the layout engine supports rich text, it may handle a number of font files in a family.  Given a `TextFont` instance, the user can get a `TextLayout` instance, which represents the layout for a given string of text in a given font.  From a `TextLayout`, an iterator over `TextSpans` is returned so the backend can output raw editable text using as few spans as possible.  If the backend would rather get individual characters, they can be obtained from the `TextSpan` instance.
 
 ```
-class TextFont(object):
+class TextFont(TextFontBase):
     def __init__(self, font_properties):
         """
         Create a new object for rendering text using the given font properties.
@@ -124,7 +124,7 @@ class TextFont(object):
         """
         pass
 
-class TextLayout(object):
+class TextLayout(TextLayoutBase):
     def get_metrics(self):
         """
         Return the width, height and position of the anchor point within the 
@@ -161,7 +161,7 @@ class TextLayout(object):
         """
         pass
 
-class TextSpan(object):
+class TextSpan(TextSpanBase):
     x, y      # Position of the span -- relative to the text layout as a whole
               # where (0, 0) is the anchor.  y is the baseline of the span.
     fontfile  # The font file to use for the span
@@ -176,7 +176,7 @@ class TextSpan(object):
         """
         pass 
 
-class TextChar(object):
+class TextChar(TextCharBase):
     x, y      # Position of the character -- relative to the text layout as
               # a whole, where (0, 0) is the anchor.  y is in the baseline
               # of the character.
@@ -201,7 +201,7 @@ There are three main pieces to the implementation:
 
 1) Rewriting the freetype wrapper, and removing ttconv.
 
-2) Refactoring the existing "builtin" and "usetex" code into separate backends.
+2) Refactoring the existing "builtin" and "usetex" code into separate text backends and to follow the API outlined above.
 
 3) Implementing support for advanced text layout libraries.
 
