@@ -180,9 +180,10 @@ class TextChar(TextCharBase):
     x, y      # Position of the character -- relative to the text layout as
               # a whole, where (0, 0) is the anchor.  y is in the baseline
               # of the character.
-    unichr    # The unicode code point of the character -- only for informational
-              # purposes, since the mapping of unichr to glyph_id may have been
-              # handled in a complex way by the layout engine.
+    codepoint # The unicode code point of the character -- only for informational
+              # purposes, since the mapping of codepoint to glyph_id may have been
+              # handled in a complex way by the layout engine.  This is an int
+              # to avoid problems on narrow Unicode builds.
     glyph_id  # The index of the glyph within the font
     fontfile  # The font file to use for the char
     
