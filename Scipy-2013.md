@@ -9,6 +9,7 @@ Participants
 - @ivanov Paul Ivanov -- in person (splitting time with @ipython)
 - @dmcdougall Damon McDougall -- funding confirmed; I'll be there in person
 - @NelleV -- in person
+- @weathergod Ben Root -- in person (first day only)
 
 Sprint ideas
 ------------
@@ -19,6 +20,7 @@ Sprint ideas
 - Towards an interactive property editor for figures (suggested by @pelson)
 - Design & implement color (or more generally artist property) cycling mechanism for lines/scatter (ticket: #449) (suggested by @pelson)
 - Arbitrary/marker line styles (ticket: #346) (suggested by @pelson)
+- Logical Collections (suggested by @weathergod)
 
 
 Note: Some of the MEP Needed issues are a good source of ideas. https://github.com/matplotlib/matplotlib/issues?labels=MEP+needed&page=1&state=open
