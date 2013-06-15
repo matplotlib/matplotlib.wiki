@@ -22,6 +22,7 @@ New MEPs should be created based on the [[MEPTemplate]].
 - *Progress* 1.3 [[MEP12]]: Reorganize example gallery and clean up examples.
 - *Discussion* [[MEP13]]: Use python properties
 - *Discussion* [[MEP14]]: Improve text handling
+- *Discussion* [[MEP15]]: Fix axis autoscaling when limits are specified for one axis only
 
 Meetings and Sprints
 --------------------
