@@ -21,6 +21,6 @@ Sprint ideas
 - Design & implement color (or more generally artist property) cycling mechanism for lines/scatter (ticket: #449) (suggested by @pelson)
 - Arbitrary/marker line styles (ticket: #346) (suggested by @pelson)
 - Logical Collections (suggested by @weathergod)
-
+- Plot editor (suggested by @dmcdougall)
 
 Note: Some of the MEP Needed issues are a good source of ideas. https://github.com/matplotlib/matplotlib/issues?labels=MEP+needed&page=1&state=open
