@@ -28,3 +28,4 @@ Meetings and Sprints
 --------------------
 
 [[SciPy 2013]]
+[https://etherpad.mozilla.org/BOF](BOF notes, DAMON, CLICK ME!)
