@@ -15,7 +15,7 @@ Targetted for 1.3
 Branches and Pull requests
 ==========================
 
-#1623
+#1623, #1924
 
 Abstract
 ========
