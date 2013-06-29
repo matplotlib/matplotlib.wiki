@@ -155,4 +155,4 @@ This could also serve as an opportunity to rewrite or even remove automatic alia
 
 Another alternate proposal:
 
-Convert `set_xlim`, `set_xlabel`, `set_title`, etc. to `xlim`, `xlabel`, `title`,... to make the transition from `plt` functions to `axes` methods significantly simpler.
+Convert ``set_xlim``, ``set_xlabel``, ``set_title``, etc. to ``xlim``, ``xlabel``, ``title``,... to make the transition from ``plt`` functions to ``axes`` methods significantly simpler.
