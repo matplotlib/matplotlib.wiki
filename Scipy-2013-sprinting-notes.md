@@ -28,7 +28,7 @@ We helped new contributors get their development environments set up to start ma
 
 - David (github id?) worked on multi-colored lines, with an aim of creating a convenient interface for them.
 
-- Cory was interested in plotting many rectangles very quickly.
+- Cory (github id?) was interested in plotting many rectangles very quickly.
 
 - @deeplycloudy worked on syncing of mutlidimensional data across arbitrary axes sets, with evented data processing pipeline. See https://github.com/deeplycloudy/stormdrain/, moderately well-commented example in ./examples.
 
