@@ -46,4 +46,4 @@ There were also offline discussions of the following:
 
 - How is retina display support going? (Seems to work on OSX backend, not sure about others)
 
-- GUI events don't seem to fire with Anaconda -- perhaps because it's not a framework build?
+- GUI events don't seem to fire with Anaconda -- perhaps because it's not a framework build? [#2120](https://github.com/matplotlib/matplotlib/issues/2120)
