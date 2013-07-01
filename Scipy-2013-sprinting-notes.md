@@ -32,6 +32,8 @@ We helped new contributors get their development environments set up to start ma
 
 - @deeplycloudy worked on syncing of mutlidimensional data across arbitrary axes sets, with evented data processing pipeline. See https://github.com/deeplycloudy/stormdrain/, moderately well-commented example in ./examples.
 
+- @pelson was around helping others and having productive discussions that should grow into good MEPs.
+
 - As for myself, @mdboom, I managed to open a few issues related to discussions had with various participants:
 
   - It would be nice to be able to test without installing first [#2175](https://github.com/matplotlib/matplotlib/issues/2175)
