@@ -27,5 +27,4 @@ New MEPs should be created based on the [[MEPTemplate]].
 Meetings and Sprints
 --------------------
 
-[[SciPy 2013]]
-`(BOF notes, DAMON, CLICK ME!) <https://etherpad.mozilla.org/BOF>`_
+[[SciPy 2013]] [[SciPy 2013 BOF Notes]] [[SciPy 2013 Sprinting notes]]
