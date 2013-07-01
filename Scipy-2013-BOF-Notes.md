@@ -2,6 +2,8 @@ The original notes were taken [on etherpad](https://etherpad.mozilla.org/BOF). @
 
 # Interactive tweaking of plots
 
+[[MEP17]]
+
 - Interactive modification of plots would address the issues on tweaking commented on at the plotting competition
 
 - Need a way to write out the tweaks "as code" afterward to paste back into a script (or into the IPython notebook)
@@ -25,6 +27,8 @@ The original notes were taken [on etherpad](https://etherpad.mozilla.org/BOF). @
 - We should add built-in instrumentation of matplotlib methods -- this would allow us to collect statistics about performance as well as more easily help users debug problems when they are hard to reproduce. (#2190)
    
 # Continuous Integration
+
+[[MEP19]]
 
 - Use something we either rent or control instead of travis in order to collect more data on different platforms.
 
@@ -50,11 +54,15 @@ The original notes were taken [on etherpad](https://etherpad.mozilla.org/BOF). @
 
 # Gallery
 
+[[MEP20]]
+
 - use notebook output and potentially store the output in the notebook to store the image output in the repo
 
 - have an interactive plotting documentation system in which you can edit plots online (Google App engine)
     
 # Constraint-based layouts
+
+[[MEP16]]
 
 - Enthought uses the casuarius constraint solver for their (Enaml)[http://docs.enthought.com/enaml/index.html] layout engine -- steal or borrow?
 
@@ -73,10 +81,12 @@ We should revive this.
 
 # "Plottable" objects
 
+[[MEP18]]
+
 - Plot method could take "plottable" objects (rather than just Numpy arrays), and those objects could obtain or generate data in other ways (such as for functional plotting)
 
 - This lead to a discussion about 2.0 (i.e. breaking some backward compatibility).  However, it was noted that we were a room full of developers, not users.
 
 # Dependencies
 
-- We should keep track of the versions of Numpy and other dependencies in the major long-term-release Linux distributions (Debian, RedHat, Ubuntu) and ensure (probably though better CI) that we continue to support them. (#2191)
+- We should keep track of the versions of Numpy and other dependencies in the major long-term-release Linux distributions (Debian, RedHat, Ubuntu) and ensure (probably though better CI) that we continue to support them. (#2191)  The census (above) may help us with this kind of thing as well.
