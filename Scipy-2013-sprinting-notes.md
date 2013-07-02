@@ -6,7 +6,7 @@ We helped new contributors get their development environments set up to start ma
 
 22 issues and pull requests were created or worked on during the sprint, summarized below:
 
-- @dmcdougall worked on [functional plotting](https://github.com/matplotlib/matplotlib/issues/1143).  He also created a warning when horizontal alignment is used with anchored text [#2166](https://github.com/matplotlib/matplotlib/issues/2166)
+- @dmcdougall worked on [functional plotting](https://github.com/matplotlib/matplotlib/issues/1143).  He also created a warning when horizontal alignment is used with anchored text [#2166](https://github.com/matplotlib/matplotlib/issues/2166).  He was also very helpful getting new Mac users set up with their development environments.
 
 - @NelleV changed thousands of lines of code by refactoring the axes.py module (~8000 lines) into a package. [#1931](https://github.com/matplotlib/matplotlib/pull/1931), [#2182](https://github.com/matplotlib/matplotlib/pull/2182)
 
