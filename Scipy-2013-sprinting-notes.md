@@ -24,7 +24,7 @@ We helped new contributors get their development environments set up to start ma
 
 - @tbekolay added [text to the gallery images in the docs](https://github.com/matplotlib/matplotlib/pull/2161).  This makes it easier to search in the gallery, for example.  He also worked on increasing test coverage in the toolkits, particularly mplot3d [#2177](https://github.com/matplotlib/matplotlib/pull/2177), [#2163](https://github.com/matplotlib/matplotlib/pull/2163)
 
-- @katyhuff cleaned out some cruft [#2168](https://github.com/matplotlib/matplotlib/pull/2168)
+- @katyhuff cleaned out some cruft [#2168](https://github.com/matplotlib/matplotlib/pull/2168), and worked on cleaning up the rcParam template [#2193](https://github.com/matplotlib/matplotlib/pull/2193).
 
 - David (github id?) worked on multi-colored lines, with an aim of creating a convenient interface for them.
 
