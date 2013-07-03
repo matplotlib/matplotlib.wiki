@@ -15,7 +15,7 @@ Targetted for 1.3
 Branches and Pull requests
 ==========================
 
-#1623, #1924
+#1623, #1924, #2181
 
 Abstract
 ========
@@ -53,21 +53,23 @@ Gallery sections
 ----------------
 
 The naming of sections is critical and will guide the clean-up effort. The
-following is a list of proposed sections:
+current sections are:
 
-* ``plotting`` (minimal code to use core plotting functions---i.e., all
-  first-class plotting functions in the ``pyplot`` namespace)
-* ``text and annotation``
-* ``spines, subplots, and axes``
-* ``specialty`` (e.g., sankey, radar, tornado)
-* ``showcase`` (plots with tweaks to make them publication-quality)
-* ``reference`` (e.g., 'show_colormaps.py', 'artist_demo.py',
-  'annotation_demo2.py', 'anatomy of a matplotlib plot' mentioned in
-  PR #524 [2]_).
-* separate sections for toolboxes (already exists)
+* Lines, bars, and markers (more-or-less 1D data)
+* Shapes and collections
+* Statistical plots
+* Images, contours, and fields
+* Pie and polar charts: Round things
+* Color
+* Text, labels, and annotations
+* Ticks and spines
+* Subplots, axes, and figures
+* Specialty plots (e.g., sankey, radar, tornado)
+* Showcase (plots with tweaks to make them publication-quality)
+* separate sections for toolboxes (already exists: 'mplot3d', 'axes_grid', 'units', 'widgets')
 
-These names are certainly up for debate. In addition, the ``plotting`` section
-may be too general, as discussed below (see `Alternate gallery sections`_).
+These names are certainly up for debate. As these sections grow, we should reevaluate them and split them up as necessary.
+
 
 Clean up guidelines
 -------------------
@@ -130,22 +132,6 @@ want to refer to old examples can still do so.
 
 Alternatives
 ============
-
-Alternate gallery sections
---------------------------
-
-Instead of a section named ``plotting``, it might be useful to use
-a finer-grained classification; for example:
-
-* ``lines, bars, and markers``
-* ``shapes and collections``
-* ``images, contours, and fields``
-* ``pie and polar charts``
-
-See the following mailing list thread for more discussion on gallery
-organization: [3]_. Also, here are a couple of alternate plot galleries for
-comparison/inspiration: [4]_, [5]_, [6]_.
-
 
 Tags
 ----
