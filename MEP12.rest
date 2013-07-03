@@ -79,10 +79,22 @@ gallery would remain in those directories until they are cleaned up. After
 clean-up, they would be moved to one of the new gallery sections described
 above. "Clean-up" should involve:
 
-* PEP8_ clean-ups
+* PEP8_ clean-ups (running `flake8 <https://pypi.python.org/pypi/flake8>`_, or a similar checker, is highly recommended)
 * Commented-out code should be removed.
 * Add introductory sentence or paragraph in the main docstring.
 * Replace uses of ``pylab`` interface with ``pyplot`` (+ ``numpy``, etc.).
+* Remove shebang line, e.g.:
+
+      #!/usr/bin/env python
+
+* Use consistent imports. In particular:
+
+      import numpy as np
+
+      import matplotlib.pyplot as plt
+
+  Avoid importing specific functions from these modules (e.g. ``from numpy import sin``)
+
 * Each example should focus on a specific feature (excluding ``showcase``
   examples, which will show more "polished" plots). Tweaking unrelated to that
   feature should be removed.
@@ -90,9 +102,17 @@ above. "Clean-up" should involve:
 Use of ``pylab`` should be demonstrated/discussed on a dedicated help page
 instead of the gallery examples.
 
+**Note:** When moving an existing example, you should search for references to that example.
+For example, the API documentation for `axes.py` and `pyplot.py` may use these
+examples to generate plots. Use your favorite search tool (e.g., grep, ack, 
+`grin <http://pypi.python.org/pypi/grin>`_, `pss <http://pypi.python.org/pypi/pss>`_)
+to search the matplotlib package.
+
+
 Additional suggestions
 ......................
 
+* Use ``plt.subplots`` (note trailing "s") in preference over ``plt.subplot``.
 * Rename the example to clarify it's purpose. For example, the most basic
   demo of ``imshow`` might be ``imshow_demo.py``, and one demonstrating
   different interpolation settings would be ``imshow_demo_interpolation.py``
@@ -102,26 +122,7 @@ Additional suggestions
 * Some examples exercise esoteric features for unit testing. These tweaks
   should be moved out of the gallery to an example in the ``unit`` directory
   located in the root directory of the package.
-* Use consistent imports. In particular:
 
-      import numpy as np
-
-      import matplotlib.pyplot as plt
-
-  Avoid importing specific functions from these modules (e.g. ``from numpy import sin``)
-* Use ``plt.subplots`` (note trailing "s") in preference over ``plt.subplot``.
-* Remove shebang line, e.g.:
-
-      #!/usr/bin/env python
-
-**Note:** When moving an existing example, you should search for references to that example.
-For example, the API documentation for `axes.py` and `pyplot.py` may use these
-examples to generate plots. Use your favorite search tool (e.g., grep, ack, 
-`grin <http://pypi.python.org/pypi/grin>`_, `pss <http://pypi.python.org/pypi/pss>`_)
-to search the matplotlib package.
-
-   
-   
 
 Backward compatibility
 ======================
