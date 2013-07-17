@@ -79,11 +79,15 @@ This section outlines the requirements that we would like to have.
 
 # Retain the last n days worth of build and test products, to aid in post-mortem debugging
 
+# Automated nightly binary builds, so that users can test the bleeding edge without installing a complete compilation environment.
+
 # Automated nightly building of documentation (or as part of testing, to ensure PRs don't introduce documentation bugs)
 
 # The test systems should be managable by multiple developers, so that no single person becomes a bottleneck.  (Travis-CI's design does this well).
 
-# Make it easy to test a large but sparse matrix of different versions of matplotlib's dependencies
+# Make it easy to test a large but sparse matrix of different versions of matplotlib's dependencies.  The matplotlib user survey provides some good data as to where to focus our efforts: https://docs.google.com/spreadsheet/ccc?key=0AjrPjlTMRTwTdHpQS25pcTZIRWdqX0pNckNSU01sMHc#gid=0
+
+# Nice to have: A decentralized design so that those with more obscure platforms can publish build results to a central dashboard.
 
 Implementation
 --------------
@@ -97,5 +101,4 @@ Backward compatibility is not a major concern for this MEP.  We will replace cur
 
 Alternatives
 ------------
-
 
