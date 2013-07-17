@@ -112,6 +112,7 @@ to search the matplotlib package.
 Additional suggestions
 ......................
 
+* Provide links (both ways) between examples and API docs for the methods/objects used. (issue `#2222 <https://github.com/matplotlib/matplotlib/issues/2222>`_)
 * Use ``plt.subplots`` (note trailing "s") in preference over ``plt.subplot``.
 * Rename the example to clarify it's purpose. For example, the most basic
   demo of ``imshow`` might be ``imshow_demo.py``, and one demonstrating
