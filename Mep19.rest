@@ -81,6 +81,8 @@ This section outlines the requirements that we would like to have.
 
 # Automated nightly binary builds, so that users can test the bleeding edge without installing a complete compilation environment.
 
+# Automated benchmarking.  It would be nice to have a standard benchmark suite (separate from the tests) whose performance could be tracked over time, in different backends and platforms.  While this is separate from building and testing, ideally it would run on the same infrastructure.
+
 # Automated nightly building and publishing of documentation (or as part of testing, to ensure PRs don't introduce documentation bugs).  (This would not replace the static documentation for stable releases as a default).
 
 # The test systems should be managable by multiple developers, so that no single person becomes a bottleneck.  (Travis-CI's design does this well -- storing build configuration in the git repository, rather than elsewhere, is a very good design.)
