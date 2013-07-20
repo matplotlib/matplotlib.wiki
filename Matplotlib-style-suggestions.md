@@ -3,8 +3,10 @@ This is meant as a place to concentrate brainstorming suggestions on how to deal
 Current implementations
 -----------------------
 
-[Tony S. Yu's `mpltools` toolkit](https://github.com/tonysyu/mpltools)
-[Simple gallery of available `mpltools` styles] (https://github.com/tonysyu/mpltools/blob/master/examples/plot_all_styles.py)
+- [Tony S. Yu's `mpltools` toolkit](https://github.com/tonysyu/mpltools)
+
+[Simple gallery of available `mpltools` styles] 
+(https://github.com/tonysyu/mpltools/blob/master/examples/plot_all_styles.py)
 
 Ideas
 -----
