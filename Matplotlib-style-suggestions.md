@@ -5,7 +5,7 @@ Current implementations
 
 - [Tony S. Yu's `mpltools` toolkit](https://github.com/tonysyu/mpltools)
 
-[Simple gallery of available `mpltools` styles] 
+- [Simple gallery of available `mpltools` styles] 
 (https://github.com/tonysyu/mpltools/blob/master/examples/plot_all_styles.py)
 
 Ideas
