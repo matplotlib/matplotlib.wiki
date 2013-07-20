@@ -5,7 +5,7 @@ Current implementations
 
 - [Tony S. Yu's `mpltools` toolkit](https://github.com/tonysyu/mpltools)
 
-[Gallery of available `mpltools` styles] 
+- [Gallery of available `mpltools` styles] 
 (http://tonysyu.github.io/mpltools/auto_examples/index.html)
 
 Ideas
