@@ -38,8 +38,9 @@ Scipy 2013
 - [[SciPy 2013 BOF Notes]] 
 - [[SciPy 2013 Sprinting notes]]
 
-Sub-pages of this Wiki
+Sub-Pages of this Wiki
 ----------------------
+
 - [[Matplotlib style suggestions]]
 
 Key Project Pages
