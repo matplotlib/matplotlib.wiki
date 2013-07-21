@@ -8,7 +8,10 @@ Current implementations
 - [Gallery of available `mpltools` styles] 
 (http://tonysyu.github.io/mpltools/auto_examples/index.html)
 
+Simple solution: drop `mpltools` into `matplotlib`, since it already implements style sheets!
+
+
 Ideas
 -----
 - Javascript plugin for IPython notebook for interactively choosing between styles
-- Database of user-contributed styles
+- Database of user-contributed styles to import
