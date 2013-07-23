@@ -16,7 +16,7 @@ MEPs go through a number of phases in their lifetime:
 Branches and Pull requests
 --------------------------
 
-None
+Issue #253 demonstrates a bug where using the bounding box rather than the advance width of text results in misaligned text.  This is a minor point in the grand scheme of things, but it should be addressed as part of this MEP.
 
 Abstract
 --------
