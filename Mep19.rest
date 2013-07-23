@@ -94,7 +94,9 @@ This section outlines the requirements that we would like to have.
 Implementation
 --------------
 
+This part is yet-to-be-written.  
 
+However, ideally, the implementation would be a third-party service, to avoid adding system administration to our already stretched time.  As we have some donated funds, this service may be a paid one if it offers significant time-saving advantages over free offerings.
 
 Backward compatibility
 ----------------------
