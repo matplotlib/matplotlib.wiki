@@ -38,6 +38,10 @@ Scipy 2013
 - [[SciPy 2013 BOF Notes]] 
 - [[SciPy 2013 Sprinting notes]]
 
+Hangouts
+````````
+- MEP19 Continuous Integration discussion [[August 15 2013]]
+
 Sub-Pages of this Wiki
 ----------------------
 
