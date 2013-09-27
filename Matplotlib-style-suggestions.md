@@ -8,6 +8,9 @@ Current implementations
 - [Gallery of available `mpltools` styles] 
 (http://tonysyu.github.io/mpltools/auto_examples/index.html)
 
+- [Olga Botvinnik's `prettyplotlib`](https://github.com/olgabot/prettyplotlib)
+    - [Gallery of `prettyplotlib` examples](https://github.com/olgabot/prettyplotlib/wiki/Gallery)
+
 Simple solution: drop `mpltools` into `matplotlib`, since it already implements style sheets!
 
 
