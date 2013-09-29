@@ -45,9 +45,9 @@ up; i.e. anything in the ``api`` and ``pylab_examples`` directories.
 Implementation
 ==============
 
-1. Create new gallery sections.
+1. Create new gallery sections. [Done]
 2. Clean up examples and move them to the new gallery sections (over the course
-   of many PRs and with the help of many users/developers).
+   of many PRs and with the help of many users/developers). [In progress]
 
 Gallery sections
 ----------------
@@ -81,7 +81,7 @@ above. "Clean-up" should involve:
 
 * PEP8_ clean-ups (running `flake8 <https://pypi.python.org/pypi/flake8>`_, or a similar checker, is highly recommended)
 * Commented-out code should be removed.
-* Add introductory sentence or paragraph in the main docstring.
+* Add introductory sentence or paragraph in the main docstring. See `6d1b8a2 <https://github.com/tonysyu/matplotlib/commit/6d1b8a2ef277091eb718690e4443e6fa30cbc488>`_.
 * Replace uses of ``pylab`` interface with ``pyplot`` (+ ``numpy``, etc.).
 * Remove shebang line, e.g.:
 
