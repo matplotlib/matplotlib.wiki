@@ -118,12 +118,12 @@ Additional suggestions
   demo of ``imshow`` might be ``imshow_demo.py``, and one demonstrating
   different interpolation settings would be ``imshow_demo_interpolation.py``
   (*not* ``imshow_demo2.py``).
-* Split up examples that try to do too much.
+* Split up examples that try to do too much. See `5099675 <https://github.com/tonysyu/matplotlib/commit/509967518ce5ce5ba31edf12486ffaa344e748f2>`_ and `fc2ab07 <https://github.com/tonysyu/matplotlib/commit/fc2ab07cc586abba4c024d8c0d841c4357a3936f>`_
 * Delete examples that don't show anything new.
 * Some examples exercise esoteric features for unit testing. These tweaks
   should be moved out of the gallery to an example in the ``unit`` directory
   located in the root directory of the package.
-* Add plot titles to clarify intent of the example.
+* Add plot titles to clarify intent of the example. See `bd2b13c <https://github.com/tonysyu/matplotlib/commit/bd2b13c54bf4aa2058781b9a805d68f2feab5ba5>`_
 
 
 Backward compatibility
