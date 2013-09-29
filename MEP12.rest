@@ -82,7 +82,7 @@ above. "Clean-up" should involve:
 * PEP8_ clean-ups (running `flake8 <https://pypi.python.org/pypi/flake8>`_, or a similar checker, is highly recommended)
 * Commented-out code should be removed.
 * Add introductory sentence or paragraph in the main docstring. See `6d1b8a2 <https://github.com/tonysyu/matplotlib/commit/6d1b8a2ef277091eb718690e4443e6fa30cbc488>`_.
-* Replace uses of ``pylab`` interface with ``pyplot`` (+ ``numpy``, etc.).
+* Replace uses of ``pylab`` interface with ``pyplot`` (+ ``numpy``, etc.). See `c25ef1e <https://github.com/tonysyu/matplotlib/commit/c25ef1e02b3a0ecb279492409dac0de9b3d2c0e2>`_
 * Remove shebang line, e.g.:
 
       #!/usr/bin/env python
@@ -106,7 +106,7 @@ instead of the gallery examples.
 For example, the API documentation for `axes.py` and `pyplot.py` may use these
 examples to generate plots. Use your favorite search tool (e.g., grep, ack, 
 `grin <http://pypi.python.org/pypi/grin>`_, `pss <http://pypi.python.org/pypi/pss>`_)
-to search the matplotlib package.
+to search the matplotlib package. See `2dc9a46 <https://github.com/tonysyu/matplotlib/commit/2dc9a4651e5e566afc0866c603aa8d06aaf32b71>`_
 
 
 Additional suggestions
