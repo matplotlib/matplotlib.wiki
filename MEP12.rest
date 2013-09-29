@@ -123,6 +123,7 @@ Additional suggestions
 * Some examples exercise esoteric features for unit testing. These tweaks
   should be moved out of the gallery to an example in the ``unit`` directory
   located in the root directory of the package.
+* Add plot titles to clarify intent of the example.
 
 
 Backward compatibility
