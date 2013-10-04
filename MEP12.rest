@@ -108,7 +108,7 @@ instead of the gallery examples.
 For example, the API documentation for `axes.py` and `pyplot.py` may use these
 examples to generate plots. Use your favorite search tool (e.g., grep, ack, 
 `grin <http://pypi.python.org/pypi/grin>`_, `pss <http://pypi.python.org/pypi/pss>`_)
-to search the matplotlib package. See `2dc9a46 <https://github.com/tonysyu/matplotlib/commit/2dc9a4651e5e566afc0866c603aa8d06aaf32b71>`_
+to search the matplotlib package. See `2dc9a46 <https://github.com/tonysyu/matplotlib/commit/2dc9a4651e5e566afc0866c603aa8d06aaf32b71>`_ and `aa6b410 <https://github.com/tonysyu/matplotlib/commit/aa6b410f9fa085ccf5f4f962a6f26af5beeae7af>`_
 
 
 Additional suggestions
