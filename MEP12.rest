@@ -99,7 +99,7 @@ above. "Clean-up" should involve:
 
 * Each example should focus on a specific feature (excluding ``showcase``
   examples, which will show more "polished" plots). Tweaking unrelated to that
-  feature should be removed.
+  feature should be removed. See `e57b5fc <https://github.com/tonysyu/matplotlib/commit/e57b5fc31fbad83ed9c43c77ef15368efdcb9ec1>`_ and `1458aa8 <https://github.com/tonysyu/matplotlib/commit/1458aa87c5eae9dd99e141956a6adf7a0f3c6707>`_
 
 Use of ``pylab`` should be demonstrated/discussed on a dedicated help page
 instead of the gallery examples.
