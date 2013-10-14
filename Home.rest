@@ -41,6 +41,7 @@ Scipy 2013
 Hangouts
 ````````
 - [[MEP19 Continuous Integration hangout]] August 15, 2013
+- [[Hangout 2013-10-24]]
 
 Sub-Pages of this Wiki
 ----------------------
