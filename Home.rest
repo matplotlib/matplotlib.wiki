@@ -28,6 +28,7 @@ New MEPs should be created based on the [[MEPTemplate]].
 - *Proposed* [[MEP18]]: Plottable object interface
 - *Proposed* [[MEP19]]: Improve continuous integration, nightly builds of code and docs
 - *Proposed* [[MEP20]]: Interactive gallery/examples
+- *Proposed* [[MEP21]]: Overhaul color handling
 
 Meetings and Sprints
 --------------------
