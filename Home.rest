@@ -35,7 +35,7 @@ Meetings and Sprints
 
 Scipy 2013
 ``````````
-- Pre-conference notes [[SciPy 2013]]
+- Pre-conference notes [[SciPy 2013]] June 28-29, 2013
 - [[SciPy 2013 BOF Notes]] 
 - [[SciPy 2013 Sprinting notes]]
 
