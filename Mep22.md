@@ -27,7 +27,7 @@ This approach will make easier to create and share controls among users. We can 
 Detailed description
 --------------------
 
-The user interaction with the Figure is highly tied to the Toolbar. The reconfiguration of this Toolbar complex requiring most of the time a custom backend.
+The user interaction with the Figure is highly tied to the Toolbar. The reconfiguration of the Toolbar is complex, most of the time it requires a custom backend.
 
 The creation of custom Controls sometimes interferes with the Toolbar, as example see https://github.com/matplotlib/matplotlib/issues/2694#issuecomment-31231279 also the shortcuts are hardcoded and again not easily modifiable https://github.com/matplotlib/matplotlib/issues/2699#issuecomment-31399720
 
