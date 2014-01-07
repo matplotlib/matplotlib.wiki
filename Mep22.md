@@ -6,18 +6,8 @@
 
 This MEP template is a guideline of the sections that a MEP should contain.  Extra sections may be added if appropriate, and unnecessary sections may be noted as such.
 
-Status
-------
+**Discussion**
 
-MEPs go through a number of phases in their lifetime:
-
-- **Discussion**: The MEP is being actively discussed on the mailing list and it is being improved by its author.  The mailing list discussion of the MEP should include the MEP number (MEPxxx) in the subject line so they can be easily related to the MEP.
-
-- **Progress**: Consensus was reached on the mailing list and implementation work has begun.
-
-- **Completed**: The implementation has been merged into master.
-
-- **Superseded**: This MEP has been abandoned in favor of another approach.
 
 Branches and Pull requests
 --------------------------
