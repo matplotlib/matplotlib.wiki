@@ -18,14 +18,17 @@ Previous work
 Abstract
 --------
 
-The user interaction with the figure, is highly tied to the presence of the Toolbar. 
-
 The Toolbar and the Controls are splitted to provide independent access and reconfiguration.
 
 An  interface to add/remove/disable "controls" and shortcuts will be added.
 
 Detailed description
 --------------------
+
+The user interaction with the Figure is higly tied to the Toolbar and the reconfiguration of this Toolbar is not simple and requires mostly a backend modification.
+
+
+
 
 This section describes the need for the MEP.  It should describe the existing problem that it is trying to solve and why this MEP makes the situation better.  It should include examples of how the new functionality would be used and perhaps some use cases.
 
