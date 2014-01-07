@@ -66,7 +66,7 @@ By default the current controls will be added `Home`, `Back`, etc...
 ### NavigationBase
 
 
-For simplicity there will be only one group for `Radio` Controls, this means only one `Radio` Control can be active at any time.
+For simplicity there will be only one group for `Radio` Controls, this means only one or none of the `Radio` Controls can be active at any time.
 
 The NavigationBase defines methods to
  * add: Add `Control`
