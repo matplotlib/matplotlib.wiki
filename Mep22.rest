@@ -18,32 +18,82 @@ Previous work
 Abstract
 --------
 
-The Toolbar and the Controls are splitted to provide independent access and reconfiguration.
+The Toolbar, Navigation and Controls are separated to provide independent access and reconfiguration.
 
-An  interface to add/remove/disable "controls" and shortcuts will be added.
+An  interface to manage "controls" will be added.
+
+This approach will make easier to create and share controls among users. We can even foresee a kind of `marketplace` for `Controls` where the most popular can be added into the main distribution.
 
 Detailed description
 --------------------
 
-The user interaction with the Figure is higly tied to the Toolbar and the reconfiguration of this Toolbar is not simple and requires mostly a backend modification.
+The user interaction with the Figure is highly tied to the Toolbar making the reconfiguration of this Toolbar complex requiring mostly a custom backend modification.
 
+The creation of custom Controls sometimes requires absolute control of the figure (mouse and keyboard). The Toolbar in its current state is not easily modifiable as example see https://github.com/matplotlib/matplotlib/issues/2694#issuecomment-31231279 also the shortcuts are hardcoded and again not easily modifiable https://github.com/matplotlib/matplotlib/issues/2699#issuecomment-31399720
 
+The proposed solution is to create a NavigationBase, ToolbarBase and ControlBase.
 
+The NavigationBase class is instantiated for each Figure and collects the all user interactions (Controls) with the figure (mouse, keyboard, etc...).
 
-This section describes the need for the MEP.  It should describe the existing problem that it is trying to solve and why this MEP makes the situation better.  It should include examples of how the new functionality would be used and perhaps some use cases.
+The ToolbarBase is relegated only as a GUI access to this Controls.
+
+ControlBase is the basic definition of Controls.
+
 
 Implementation
 --------------
 
-This section lists the major steps required to implement the MEP.  Where possible, it should be noted where one step is dependent on another, and which steps may be optionally omitted.  Where it makes sense, each  step should include a link related pull requests as the implementation progresses.
+**ControlBase**
+
+To make the creation of controls simple, only two types of controls will be defined.
+ * **Button**, as `Home`, `Back`
+ * **Radio**, as `Zoom` and `Pan`
+
+Each control defines the following methods
+ * Activate
+ * Deactivate
+ * 
+
+Each control defines the following attributes that are going to be used by `Navigation`
+ * Type: Button or Radio
+ * Image: Image to be used in the toolbar
+ * InToolbar: Boolean defining if we want to add it to the toolbar
+ * Shortcut: Desired shortcut for the Control (final decision belongs to Navigation)
+ * 
+
+
+** NavigationBase ** 
+
+For simplicity there will be only one group for `Radio` Controls, this means only one `Radio` Control can be active at any time.
+
+The NavigationBase defines methods to
+ * add: Add `Control`
+ * remove: Remove `Control`
+ * activate: Activate `Control`
+ * deactivate: Deactivate `Control`
+ * list: Get the list of Controls
+ * list shortcuts: Get the list of shortcuts with their respective controls
+ * change shortcut: Change the `Control` shortcut 
+ * toggle control: For Radio Controls toggle it
+ * get toggled: Get the status or Toggled Control
+ * 
+
+**ToolbarBase**
+
+The basic methods are
+ * Add: Add a `Control`
+ * Remove: Remove a `Control`
+ * SetFigure: Set the figure affected by this toolbar
+ * 
+
 
 Backward compatibility
 ----------------------
-
-This section describes the ways in which the MEP breaks backward incompatibility.
+For users it will  be transparent but for any custom backend...
 
 Alternatives
 ------------
 
-If there were any alternative solutions to solving the same problem, they should be discussed here, along with a justification for the chosen approach.
+TBD
+
 
