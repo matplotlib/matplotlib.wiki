@@ -63,8 +63,8 @@ Each control defines the following attributes that are going to be used by `Navi
 
 As first step, the current controls will be created, `Home`, `Back`, etc...
 
-
-** NavigationBase ** 
+NavigationBase
+======
 
 For simplicity there will be only one group for `Radio` Controls, this means only one `Radio` Control can be active at any time.
 
