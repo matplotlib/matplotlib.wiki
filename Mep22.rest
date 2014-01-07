@@ -18,9 +18,11 @@ Previous work
 Abstract
 --------
 
-The user interaction control of the figure will be independent of the presence of the Toolbar.
-A clear interface to add/remove/disable "controls" will be added.
-A clear shortcut management for this "controls" will be added.
+The user interaction with the figure, is highly tied to the presence of the Toolbar. 
+
+The Toolbar and the Controls are splitted to provide independent access and reconfiguration.
+
+An  interface to add/remove/disable "controls" and shortcuts will be added.
 
 Detailed description
 --------------------
