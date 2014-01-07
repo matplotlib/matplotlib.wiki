@@ -27,9 +27,9 @@ This approach will make easier to create and share controls among users. We can 
 Detailed description
 --------------------
 
-The user interaction with the Figure is highly tied to the Toolbar making the reconfiguration of this Toolbar complex requiring mostly a custom backend modification.
+The user interaction with the Figure is highly tied to the Toolbar. The reconfiguration of this Toolbar complex requiring most of the time a custom backend.
 
-The creation of custom Controls sometimes interferes with the Toolbar. In its current state, it is not easily modifiable, as example see https://github.com/matplotlib/matplotlib/issues/2694#issuecomment-31231279 also the shortcuts are hardcoded and again not easily modifiable https://github.com/matplotlib/matplotlib/issues/2699#issuecomment-31399720
+The creation of custom Controls sometimes interferes with the Toolbar, as example see https://github.com/matplotlib/matplotlib/issues/2694#issuecomment-31231279 also the shortcuts are hardcoded and again not easily modifiable https://github.com/matplotlib/matplotlib/issues/2699#issuecomment-31399720
 
 The proposed solution is to create a NavigationBase, ToolbarBase and ControlBase.
 
@@ -43,7 +43,7 @@ ControlBase is the basic definition of Controls.
 Implementation
 --------------
 
-**ControlBase**
+### ControlBase
 
 To make the creation of controls simple, only two types of controls will be defined.
  * **Button**, as `Home`, `Back`
@@ -61,10 +61,10 @@ Each control defines the following attributes that are going to be used by `Navi
  * Shortcut: Desired shortcut for the Control (final decision belongs to Navigation)
  * 
 
-As first step, the current controls will be created, `Home`, `Back`, etc...
+By default the current controls will be added `Home`, `Back`, etc...
 
-NavigationBase
-======
+### NavigationBase
+
 
 For simplicity there will be only one group for `Radio` Controls, this means only one `Radio` Control can be active at any time.
 
@@ -80,7 +80,7 @@ The NavigationBase defines methods to
  * get toggled: Get the status or Toggled Control
  * 
 
-**ToolbarBase**
+### ToolbarBase
 
 The basic methods are
  * add: Add a `Control`
