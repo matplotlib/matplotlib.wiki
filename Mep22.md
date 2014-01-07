@@ -1,8 +1,8 @@
 .. contents:: Table of Contents
 
-.. author:: Michael Droettboom
+.. author:: Federico Ariza
 
-.. date:: August 3, 2012
+.. date:: January 7, 2014
 
 This MEP template is a guideline of the sections that a MEP should contain.  Extra sections may be added if appropriate, and unnecessary sections may be noted as such.
 
