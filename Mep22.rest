@@ -4,22 +4,23 @@
 
 .. date:: January 7, 2014
 
-This MEP template is a guideline of the sections that a MEP should contain.  Extra sections may be added if appropriate, and unnecessary sections may be noted as such.
-
 **Discussion**
 
 
 Branches and Pull requests
 --------------------------
 
-All development branches containing work on this MEP should be linked to from here.
-
-All pull requests submitted relating to this MEP should be linked to from here.  (A MEP does not need to be implemented in a single pull request if it makes sense to implement it in discrete phases).
+Previous work
+ * https://github.com/matplotlib/matplotlib/pull/1849
+ * https://github.com/matplotlib/matplotlib/pull/2557
+ * https://github.com/matplotlib/matplotlib/pull/2465
 
 Abstract
 --------
 
-The abstract should be a short description of what the MEP will achieve.
+The user interaction control of the figure will be independent of the presence of the Toolbar.
+A clear interface to add/remove/disable "controls" will be added.
+A clear shortcut management for this "controls" will be added.
 
 Detailed description
 --------------------
