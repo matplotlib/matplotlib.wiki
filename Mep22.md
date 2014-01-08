@@ -33,7 +33,7 @@ The creation of custom Controls sometimes interferes with the Toolbar, as exampl
 
 The proposed solution is to create a NavigationBase, ToolbarBase and ControlBase.
 
-The NavigationBase class is instantiated for each Figure and collects the all user interactions (Controls) with the figure (mouse, keyboard, etc...).
+The NavigationBase class is instantiated for each FigureManager and collects the all user interactions (Controls) with the figure (mouse, keyboard, etc...).
 
 The ToolbarBase is relegated only as a GUI access to this Controls.
 
