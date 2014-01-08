@@ -50,8 +50,9 @@ To make the creation of controls simple, only two types of controls will be defi
  * **Radio**, as `Zoom` and `Pan`
 
 Each control defines the following methods
- * Activate
- * Deactivate
+ * activate
+ * deactivate
+ * set_figure: Set the figure affected by this Control
  * 
 
 Each control defines the following attributes that are going to be used by `Navigation`
