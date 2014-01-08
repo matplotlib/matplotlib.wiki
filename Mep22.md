@@ -18,6 +18,8 @@ Previous work
 Abstract
 --------
 
+The main goal of this MEP is to make it easier to modify (add, change, remove) the way the user interacts with the figures.
+
 The user interaction with the figure is deeply integrated within the Canvas and Toolbar. Making extremely difficult to do any modification.
 
 This MEP proposes the separation of this interaction into Toolbar, Navigation and Tools to provide independent access and reconfiguration.
@@ -27,17 +29,19 @@ This approach will make easier to create and share tools among users. In the far
 Detailed description
 --------------------
 
-The user interaction with the Figure is highly tied to the Toolbar. The reconfiguration of the Toolbar is complex, most of the time it requires a custom backend.
+The reconfiguration of the Toolbar is complex, most of the time it requires a custom backend.
 
 The creation of custom Tools sometimes interferes with the Toolbar, as example see https://github.com/matplotlib/matplotlib/issues/2694 also the shortcuts are hardcoded and again not easily modifiable https://github.com/matplotlib/matplotlib/issues/2699
 
-The proposed solution is to create a NavigationBase, ToolbarBase and ToolBase.
+The proposed solution is to take the actions out of the `Toolbar` and the shortcuts out of the `Canvas`.
+This actions and shortcuts will be in the form of `Tools`.
 
-The NavigationBase class is instantiated for each FigureManager and connect the all user interactions with the Tools
+A new class `Navigation` will be the bridge between the events from the `Canvas` and `Toolbar` and redirect them to the appropiate `Tool`.
 
-The ToolbarBase is relegated only as a GUI access to this Tools.
-
-ToolBase is the basic definition of Tools.
+At the end the user interaction will be divided into three classes:
+ * NavigationBase: This class is instantiated for each FigureManager and connect the all user interactions with the Tools
+ * ToolbarBase: This existing class is relegated only as a GUI access to this Tools.
+ * ToolBase: Is the basic definition of Tools.
 
 
 Implementation
