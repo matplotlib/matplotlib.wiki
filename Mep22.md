@@ -29,7 +29,7 @@ Detailed description
 
 The user interaction with the Figure is highly tied to the Toolbar. The reconfiguration of the Toolbar is complex, most of the time it requires a custom backend.
 
-The creation of custom Controls sometimes interferes with the Toolbar, as example see https://github.com/matplotlib/matplotlib/issues/2694#issuecomment-31231279 also the shortcuts are hardcoded and again not easily modifiable https://github.com/matplotlib/matplotlib/issues/2699#issuecomment-31399720
+The creation of custom Controls sometimes interferes with the Toolbar, as example see https://github.com/matplotlib/matplotlib/issues/2694 also the shortcuts are hardcoded and again not easily modifiable https://github.com/matplotlib/matplotlib/issues/2699
 
 The proposed solution is to create a NavigationBase, ToolbarBase and ControlBase.
 
