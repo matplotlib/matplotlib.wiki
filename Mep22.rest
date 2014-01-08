@@ -49,6 +49,7 @@ Implementation
 
 ToolBase
 ~~~~~~~~~
+Tools can have a graphical representation as the `SubplotTool` or not even be present in the Toolbar as `Quit`
 
 To make the creation of tools simple, only two types of tools will be defined.
  * **Button**, as `Home`, `Back`, `Quit`
