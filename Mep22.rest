@@ -40,7 +40,7 @@ A new class `Navigation` will be the bridge between the events from the `Canvas`
 
 At the end the user interaction will be divided into three classes:
  * NavigationBase: This class is instantiated for each FigureManager and connect the all user interactions with the Tools
- * ToolbarBase: This existing class is relegated only as a GUI access to this Tools.
+ * ToolbarBase: This existing class is relegated only as a GUI access to Tools.
  * ToolBase: Is the basic definition of Tools.
 
 
@@ -72,7 +72,6 @@ By default the current tools will be added `Home`, `Back`, `Quit`, etc...
 NavigationBase
 ~~~~~~~~~~~~~~
 
-
 For simplicity there will be only one group for `Radio` Tools, this means only one or none of the `Radio` Tools can be active at any time.
 
 The NavigationBase defines methods to
@@ -93,7 +92,6 @@ ToolbarBase
 The basic methods are
  * add: Add a `Tool`
  * remove: Remove a `Tool`
- * set_figure: Set the figure affected by this toolbar
  * 
 
 
