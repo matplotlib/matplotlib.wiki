@@ -57,6 +57,8 @@ To make the creation of tools simple, only two types of tools will be defined.
  * **Button**, as `Home`, `Back`, `Quit`
  * **Radio**, as `Zoom` and `Pan`
 
+The names `Button` and `Radio` are just to reflect the kind of action, not that they are actually Buttons.
+
 Each tool defines the following methods
  * activate
  * deactivate
