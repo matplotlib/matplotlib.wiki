@@ -47,7 +47,8 @@ At the end the user interaction will be divided into three classes:
 Implementation
 --------------
 
-### ToolBase
+ToolBase
+~~~~~~~~~
 
 To make the creation of tools simple, only two types of tools will be defined.
  * **Button**, as `Home`, `Back`, `Quit`
@@ -68,7 +69,8 @@ Each tool defines the following attributes that are going to be used by `Navigat
 
 By default the current tools will be added `Home`, `Back`, `Quit`, etc...
 
-### NavigationBase
+NavigationBase
+~~~~~~~~~~~~~~
 
 
 For simplicity there will be only one group for `Radio` Tools, this means only one or none of the `Radio` Tools can be active at any time.
@@ -85,7 +87,8 @@ The NavigationBase defines methods to
  * get toggled: Get the status or Toggled Tool
  * 
 
-### ToolbarBase
+ToolbarBase
+~~~~~~~~~~~
 
 The basic methods are
  * add: Add a `Tool`
