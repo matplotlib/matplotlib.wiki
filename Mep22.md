@@ -22,7 +22,7 @@ The Toolbar, Navigation and Controls are separated to provide independent access
 
 An  interface to manage "controls" will be added.
 
-This approach will make easier to create and share controls among users. We can even foresee a kind of `marketplace` for `Controls` where the most popular can be added into the main distribution.
+This approach will make easier to create and share controls among users. In the far future, we can even foresee a kind of `marketplace` for `Controls` where the most popular can be added into the main distribution.
 
 Detailed description
 --------------------
