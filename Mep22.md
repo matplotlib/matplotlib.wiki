@@ -43,6 +43,7 @@ This actions and shortcuts will be in the form of `Tools`.
 A new class `Navigation` will be the bridge between the events from the `Canvas` and `Toolbar` and redirect them to the appropiate `Tool`.
 
 At the end the user interaction will be divided into three classes:
+
  * NavigationBase: This class is instantiated for each FigureManager and connect the all user interactions with the Tools
  * ToolbarBase: This existing class is relegated only as a GUI access to Tools.
  * ToolBase: Is the basic definition of Tools.
@@ -51,12 +52,12 @@ At the end the user interaction will be divided into three classes:
 Implementation
 --------------
 
-ToolBase(object)
-~~~~~~~~~~~~~~~
+### ToolBase(object)
 
 Tools can have a graphical representation as the `SubplotTool` or not even be present in the Toolbar as `Quit`
 
 The `ToolBase` has the following class attributes for configuration at definition time
+
  * keymap = None: Key(s) to be used to activate the tool
  * position = None: Where is it positionned in the toolbar. -1 = at the end, None = Not in the toolbar
  * description = None: Small description of the tool
@@ -87,8 +88,7 @@ The following instance attributes are setted at instantiation:
  * SaveFigureBase
 
 
-ToolPersistentBase(ToolBase)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+### ToolPersistentBase(ToolBase)
 
 The main difference between `ToolPersistentBase` and `ToolBase` is that it doesn't call `activate` at instantiation. It is called everytime the tool is **activated**
 
@@ -98,8 +98,8 @@ The main difference between `ToolPersistentBase` and `ToolBase` is that it doesn
 **Available Tools**
  * ConfigureSubplotsBase
 
-ToolToggleBase(ToolPersistentBase)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+### ToolToggleBase(ToolPersistentBase)
+
 The **Toggleable** Tools, can capture keypress, mouse moves, and mouse button press
 
 It defines the following methods
@@ -114,8 +114,8 @@ The following methods are defined and called if the tool locks the event from na
  * ToolZoom
  * ToolPan
 
-NavigationBase
-~~~~~~~~~~~~~~
+### NavigationBase
+
 
 Defines the following attributes
  * tools: List of tools to add automatically
@@ -149,8 +149,8 @@ Methods from old NavigationToolbarBase
  * push_current(self)
  * draw_rubberband(self, event, x0, y0, x1, y1)
 
-ToolbarBase
-~~~~~~~~~~~
+### ToolbarBase
+
 
 The basic methods are
  * add_toolitem(self, name, description, image_file, position, toggle): Add a toolitem to the toolbar
