@@ -51,35 +51,96 @@ At the end the user interaction will be divided into three classes:
 Implementation
 --------------
 
-ToolBase
-~~~~~~~~~
+ToolBase(object)
+~~~~~~~~~~~~~~~
+
 Tools can have a graphical representation as the `SubplotTool` or not even be present in the Toolbar as `Quit`
 
-To make the creation of tools simple, only two types of tools will be defined.
- * **Button**, as `Home`, `Back`, `Quit`
- * **Radio**, as `Zoom` and `Pan`
+The `ToolBase` has the following attributes for configuration at definition time
+ * keymap = None: Key(s) to be used to activate the tool
+ * position = None: Where is it positionned in the toolbar. -1 = at the end, None = Not in the toolbar
+ * description = None: Small description of the tool
+ * name = None: Short string that is used as reference (ID)
+ * image = None: Image that is used in the toolbar
+ * toggle = False: Is a toggleable tool
+ * persistent = False: Does the instance of the tool is keept alive after it's use
+ * cursor = None: Cursor to use when the tool is active
 
-The names `Button` and `Radio` are just to reflect the kind of action, not that they are actually Buttons.
+**Methods**
+ * activate(self, event): Called at instantiation, this is the main method.
 
-Each tool defines the following methods
- * activate
- * deactivate
- * set_figure: Set the figure affected by this Tool
- * 
+**Available Tools**
+ * ToolQuit
+ * ToolEnableAllNavigation
+ * ToolEnableNavigation
+ * ToolToggleGrid
+ * ToolToggleFullScreen
+ * ToolToggleYScale
+ * ToolToggleXScale
+ * ToolHome
+ * ToolBack
+ * ToolForward
+ * SaveFigureBase
 
-Each tool defines the following attributes that are going to be used by `Navigation`
- * Type: Button or Radio
- * Image: Image to be used in the toolbar
- * Position: int or None defining position in the toolbar or not present in the toolbar
- * Shortcut: Desired shortcut for the Tool (final decision belongs to Navigation)
- * 
 
-By default the current tools will be added `Home`, `Back`, `Quit`, etc...
+ToolPersistentBase(ToolBase)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The main difference between `ToolPersistentBase` and `ToolBase` is that it doesn't call `activate` at instantiation. It is called everytime the tool is **activated**
+
+`ToolPersistentBase` add the following methods
+ * unregister(self, *args): Unregisters `self` from navigation tool instances
+
+**Available Tools**
+ * ConfigureSubplotsBase
+
+ToolToggleBase(ToolPersistentBase)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The **Toggleable** Tools, can capture keypress, mouse moves, and mouse button press
+
+It defines the following methods
+ * deactivate(self, event): Called when the tool is untoggled
+The following methods are defined and called if the tool locks the event from navigation by calling self.navigation.movelock/presslock/releaselock/keypresslock
+ * mouse_move(self, event): Receives the motion_notify event
+ * press(self, event): Receives the button_press event
+ * release(self, event): Receives the button_release event
+ * key_press(self, event): Receilves the key_press event
+
+**Available Tools**
+ * ToolZoom
+ * ToolPan
 
 NavigationBase
 ~~~~~~~~~~~~~~
 
-For simplicity there will be only one group for `Radio` Tools, this means only one or none of the `Radio` Tools can be active at any time.
+Defines the following attributes
+ * tools: List of tools to add automatically
+ * canvas: 
+ * toolbar: Instance of the toolbar or None
+ * views: Stack of view limits
+ * positions: Stack of positions
+ * keypresslock: Lock for the key_press_event
+ * movelock: Lock for the motion_notify_event
+ * presslock: Lock for the button_press_event
+ * releaselock: Lock for the button_release_event
+ * canvaslock: Lock for the canvas drawing
+
+Defines the following methods
+ * unregister(self, name): Removes the instance associated with `name` from the persistent tools
+ * remove_tool(self, name): Removes tool from the navigation control
+ * add_tool(self, callback_class): Add a tool to the Navigation
+ * key_press(self, event): Handles the key_press_event
+ * toolbar_callback(self, name): Called by the toolbar when button associated with `name` is pressed
+ * list_tools(self): List the available tools with corresponding keymaps
+ * update(self): Reset the axes stack (from old NavigationToolbarBase)
+ * mouse_move(self, event): Handles the motion_notify_event
+ * release(self, event): Called whe the button_release_event is not absorbed internally
+ * press(self, event): Called whe the button_press_event is not absorbed internally
+ * draw(self): Redraw the canvases, update the locators (from old NavigationToolbarBase)
+ * dynamic_update(self): (from old NavigationToolbarBase)
+ * set_cursor(self, cursor): Set the current cursor to one of the `Cursors` enums values
+ * update_view(self): Update the viewlim and position from the view and position stack for each axes
+ *  push_current(self)
 
 The NavigationBase defines methods to
  * add: Add `Tool`
