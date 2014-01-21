@@ -66,6 +66,10 @@ The `ToolBase` has the following attributes for configuration at definition time
  * persistent = False: Does the instance of the tool is keept alive after it's use
  * cursor = None: Cursor to use when the tool is active
 
+The following attributes are setted at instantiation:
+ * figure
+ * navigation
+
 **Methods**
  * activate(self, event): Called at instantiation, this is the main method.
 
@@ -125,43 +129,35 @@ Defines the following attributes
  * releaselock: Lock for the button_release_event
  * canvaslock: Lock for the canvas drawing
 
-Defines the following methods
+Defines the following new/modified methods
  * unregister(self, name): Removes the instance associated with `name` from the persistent tools
  * remove_tool(self, name): Removes tool from the navigation control
  * add_tool(self, callback_class): Add a tool to the Navigation
  * key_press(self, event): Handles the key_press_event
  * toolbar_callback(self, name): Called by the toolbar when button associated with `name` is pressed
  * list_tools(self): List the available tools with corresponding keymaps
- * update(self): Reset the axes stack (from old NavigationToolbarBase)
- * mouse_move(self, event): Handles the motion_notify_event
- * release(self, event): Called whe the button_release_event is not absorbed internally
- * press(self, event): Called whe the button_press_event is not absorbed internally
- * draw(self): Redraw the canvases, update the locators (from old NavigationToolbarBase)
- * dynamic_update(self): (from old NavigationToolbarBase)
- * set_cursor(self, cursor): Set the current cursor to one of the `Cursors` enums values
- * update_view(self): Update the viewlim and position from the view and position stack for each axes
- *  push_current(self)
+ * mouse_move(self, event)
 
-The NavigationBase defines methods to
- * add: Add `Tool`
- * remove: Remove `Tool`
- * activate: Activate `Tool`
- * deactivate: Deactivate `Tool`
- * list: Get the list of Tools
- * list shortcuts: Get the list of shortcuts with their respective Tool
- * change shortcut: Change the `Tool` shortcut 
- * toggle tool: Tooggle a radio Tool
- * get toggled: Get the status or Toggled Tool
- * 
+Methods from old NavigationToolbarBase
+ * update(self)
+ * release(self, event)
+ * press(self, event)
+ * draw(self)
+ * dynamic_update(self)
+ * set_cursor(self, cursor)
+ * update_view(self)
+ * push_current(self)
+ * draw_rubberband(self, event, x0, y0, x1, y1)
 
 ToolbarBase
 ~~~~~~~~~~~
 
 The basic methods are
- * add: Add a `Tool`
- * remove: Remove a `Tool`
- * 
-
+ * add_toolitem(self, name, description, image_file, position, toggle): Add a toolitem to the toolbar
+ * add_separator(self, pos): Add a separator to the toolbar
+ * set_message(self, s): (From old NavigationToolbar)
+ * toggle(self, name, callback=False): Toggle a toggle button, if callback==False don't call navigation.toolbar_callback when toggling the button
+ * remove_toolitem(self, name): Remove toolitem from toolbar
 
 Backward compatibility
 ----------------------
