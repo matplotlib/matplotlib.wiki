@@ -104,6 +104,7 @@ The **Toggleable** Tools, can capture keypress, mouse moves, and mouse button pr
 
 It defines the following methods
  * deactivate(self, event): Called when the tool is untoggled
+
 The following methods are defined and called if the tool locks the event from navigation by calling self.navigation.movelock/presslock/releaselock/keypresslock
  * mouse_move(self, event): Receives the motion_notify event
  * press(self, event): Receives the button_press event
