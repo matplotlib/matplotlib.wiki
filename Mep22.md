@@ -119,7 +119,6 @@ The following methods are defined and called if the tool locks the event from na
 
 
 Defines the following attributes
- * tools: List of tools to add automatically
  * canvas: 
  * toolbar: Instance of the toolbar or None
  * views: Stack of view limits
@@ -134,10 +133,8 @@ Defines the following new/modified methods
  * unregister(self, name): Removes the instance associated with `name` from the persistent tools
  * remove_tool(self, name): Removes tool from the navigation control
  * add_tool(self, callback_class): Add a tool to the Navigation
- * key_press(self, event): Handles the key_press_event
  * toolbar_callback(self, name): Called by the toolbar when button associated with `name` is pressed
  * list_tools(self): List the available tools with corresponding keymaps
- * mouse_move(self, event)
 
 Methods from old NavigationToolbarBase
  * update(self)
