@@ -161,9 +161,12 @@ Backward compatibility
 ----------------------
 Unfurtunatelly making a change like this, will brake backwards compatibility with any custom backend that modifies the Toolbar.
 
+If backward compatibility is a must, and we want to smooth the transition, it is possible to add a new parameter `rcParams['navigation']` to signal the use these new classes instead of the old ones. Adding a deprecation warning to the old classes will help the transition.
+
 Alternatives
 ------------
 
-TBD
+
+
 
 
