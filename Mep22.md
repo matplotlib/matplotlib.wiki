@@ -17,7 +17,9 @@ Previous work
  * https://github.com/matplotlib/matplotlib/pull/2557
  * https://github.com/matplotlib/matplotlib/pull/2465
 
-First draft https://github.com/matplotlib/matplotlib/pull/2740
+Pull Requests:
+ * Removing the NavigationToolbar classes https://github.com/matplotlib/matplotlib/pull/2740
+ * Keeping the NavigationToolbar classes https://github.com/matplotlib/matplotlib/pull/2759
 
 Abstract
 --------
