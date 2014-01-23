@@ -162,7 +162,7 @@ The basic methods are
 Backward compatibility
 ----------------------
 
-For backward compatibility added a 'navigation' key to `rcParams['toolbar']`, that defines when to use the new Navigation Classes
+For backward compatibility added a 'navigation' key to `validate_toolbar`, that is used for Navigation classes instantiation instead of the NavigationToolbar classes
 
 With this parameter, it makes it transparent to anyone using the exisiting backends.
 
