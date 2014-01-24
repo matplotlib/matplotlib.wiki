@@ -137,6 +137,9 @@ Defines the following new/modified methods
  * add_tool(self, callback_class): Add a tool to the Navigation
  * toolbar_callback(self, name): Called by the toolbar when button associated with `name` is pressed
  * list_tools(self): List the available tools with corresponding keymaps
+ * get_active(self): Return a dictionary with toggled Tool and Tool instances that are registered
+ * get_tool_keymap(self, name): Return a list of keys that are associated with the tool
+ * set_tool_keymap(self, name, *keys): Set the keys for the given tool
 
 Methods from old NavigationToolbarBase
  * update(self)
@@ -158,6 +161,9 @@ The basic methods are
  * set_message(self, s): (From old NavigationToolbar)
  * toggle(self, name, callback=False): Toggle a toggle button, if callback==False don't call navigation.toolbar_callback when toggling the button
  * remove_toolitem(self, name): Remove toolitem from toolbar
+ * move_toolitem(self, pos_ini, pos_fin): Move a toolitem from pos_ini to pos_fin
+ * set_toolitem_visibility(self, name, visible): Toggle the visibility of a toolitem
+
 
 Backward compatibility
 ----------------------
