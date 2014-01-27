@@ -137,10 +137,11 @@ Defines the following new/modified methods
  * add_tool(self, callback_class): Add a tool to the Navigation
  * toolbar_callback(self, name): Called by the toolbar when button associated with `name` is pressed
  * list_tools(self): List the available tools with corresponding keymaps
- * active_toggle(self): Returns the currently toggled tool or None
- * get_instances(self): Return a dictionary with the persistent tools instances that are registered
+ * active_toggle(self): **Property** The currently toggled tool or None
+ * instances(self): **Property** dictionary with the persistent tools instances that are registered
  * get_tool_keymap(self, name): Return a list of keys that are associated with the tool
  * set_tool_keymap(self, name, *keys): Set the keys for the given tool
+ * click_tool(self, name): convenient method to programatically click on Tools
 
 Methods from old NavigationToolbarBase
  * update(self)
