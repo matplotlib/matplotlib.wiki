@@ -75,7 +75,12 @@ The following instance attributes are set at instantiation:
  * navigation
 
 **Methods**
- * activate(self, event): Called at instantiation, this is the main method.  [I am confused what `activate` is.  Is this a registration/constructor type function or is this what the button does when it gets triggered? TAC] 
+ * activate(self, event): This is the main method of the Tool, it is called when the Tool is triggered by:
+  * Toolbar button click
+  * keypress associated with the Tool Keymap
+  * Call to navigation.click_tool(name)
+
+For `ToolBase` Tools, the activate method is called during __init__
 
 **Available Tools**
  * ToolQuit
