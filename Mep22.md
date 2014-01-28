@@ -62,19 +62,20 @@ The `ToolBase` has the following class attributes for configuration at definitio
 
  * keymap = None: Key(s) to be used to activate the tool
  * position = None: Where is it positionned in the toolbar. -1 = at the end, None = Not in the toolbar
- * description = None: Small description of the tool
+     [this seems kind of fussy.  If you want to add or remove a tool in the middle you have to change a (possibly) many other tools.  It would be better to keep the order in a list in the toolbar classes TAC]
+ * description = None: Small description of the tool [should default to `''` ? TAC]
  * name = None: Short string that is used as reference (ID)
  * image = None: Image that is used in the toolbar
  * toggle = False: Is a toggleable tool
- * persistent = False: Does the instance of the tool is keept alive after it's use
+ * persistent = False: Does the instance of the tool is kept alive after it's use [what does this mean?]
  * cursor = None: Cursor to use when the tool is active
 
-The following instance attributes are setted at instantiation:
+The following instance attributes are set at instantiation:
  * figure
  * navigation
 
 **Methods**
- * activate(self, event): Called at instantiation, this is the main method.
+ * activate(self, event): Called at instantiation, this is the main method.  [I am confused what `activate` is.  Is this a registration/constructor type function or is this what the button does when it gets triggered? TAC] 
 
 **Available Tools**
  * ToolQuit
@@ -92,10 +93,10 @@ The following instance attributes are setted at instantiation:
 
 ### ToolPersistentBase(ToolBase)
 
-The main difference between `ToolPersistentBase` and `ToolBase` is that it doesn't call `activate` at instantiation. It is called everytime the tool is **activated**
+The main difference between `ToolPersistentBase` and `ToolBase` is that it does not call `activate` at instantiation. It is called every time the tool is **activated** 
 
 `ToolPersistentBase` add the following methods
- * unregister(self, *args): Unregisters `self` from navigation tool instances
+ * unregister(self, *args): Unregisters `self` from navigation tool instances [Why not give this ability to `ToolBase` ? TAC]
 
 **Available Tools**
  * ConfigureSubplotsBase
@@ -131,6 +132,8 @@ Defines the following attributes
  * releaselock: Lock for the button_release_event
  * canvaslock: Lock for the canvas drawing
 
+[all of these locks make me a bit nervous, I think there should be a single lock for grabbing input. TAC]
+
 Defines the following new/modified methods
  * unregister(self, name): Removes the instance associated with `name` from the persistent tools
  * remove_tool(self, name): Removes tool from the navigation control
@@ -158,11 +161,11 @@ Methods from old NavigationToolbarBase
 
 
 The basic methods are
- * add_toolitem(self, name, description, image_file, position, toggle): Add a toolitem to the toolbar
- * add_separator(self, pos): Add a separator to the toolbar
- * set_message(self, s): (From old NavigationToolbar)
+ * add_toolitem(self, name, description, image_file, position, toggle): Add a toolitem to the toolbar  [shouldn't this be taken care of by the `NavigationBase`?  I have the idea that this is just a gui front-end.  It knows what `NavigationBase` to look at and then just draws the tools that are set to be visible in the order they are listed in `NavigationBase`. TAC]
+ * add_separator(self, pos): Add a separator to the toolbarbackends [of course, my idea has issues with this TAC]
+ * set_message(self, s): (From old NavigationToolbar) 
  * toggle(self, name, callback=False): Toggle a toggle button, if callback==False don't call navigation.toolbar_callback when toggling the button
- * remove_toolitem(self, name): Remove toolitem from toolbar
+ * remove_toolitem(self, name): Remove toolitem from toolbar [same confusion here as above, does this just make it invisible, just remove it from being visible, or really disconnect it from the figure TAC]
  * move_toolitem(self, pos_ini, pos_fin): Move a toolitem from pos_ini to pos_fin
  * set_toolitem_visibility(self, name, visible): Toggle the visibility of a toolitem
 
@@ -172,12 +175,11 @@ Backward compatibility
 
 For backward compatibility added a 'navigation' key to `rcsetup.validate_toolbar`, that is used for Navigation classes instantiation instead of the NavigationToolbar classes
 
-With this parameter, it makes it transparent to anyone using the exisiting backends.
+With this parameter, it makes it transparent to anyone using the existing backends.
 
 
 Alternatives
 ------------
-
 
 
 
