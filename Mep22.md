@@ -63,11 +63,11 @@ The `ToolBase` has the following class attributes for configuration at definitio
  * keymap = None: Key(s) to be used to activate the tool
  * position = None: Where is it positionned in the toolbar. -1 = at the end, None = Not in the toolbar
      [this seems kind of fussy.  If you want to add or remove a tool in the middle you have to change a (possibly) many other tools.  It would be better to keep the order in a list in the toolbar classes TAC]
- * description = None: Small description of the tool [should default to `''` ? TAC]
+ * description = '': Small description of the tool
  * name = None: Short string that is used as reference (ID)
  * image = None: Image that is used in the toolbar
  * toggle = False: Is a toggleable tool
- * persistent = False: Does the instance of the tool is kept alive after it's use [what does this mean?]
+ * persistent = False: If True, the instance of the Tool is registered with Navigation for reuse
  * cursor = None: Cursor to use when the tool is active
 
 The following instance attributes are set at instantiation:
