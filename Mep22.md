@@ -190,6 +190,7 @@ For backward compatibility added a 'navigation' key to `rcsetup.validate_toolbar
 
 With this parameter, it makes it transparent to anyone using the existing backends.
 
+[@pelson comment: This also gives us an opportunity to avoid needing to implement all of this in the same PR - some backends can potentially exist without the new functionality for a short while (but it must be done at some point).]
 
 Alternatives
 ------------
