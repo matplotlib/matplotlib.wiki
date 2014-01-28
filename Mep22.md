@@ -76,11 +76,13 @@ The following instance attributes are set at instantiation:
 
 **Methods**
  * activate(self, event): This is the main method of the Tool, it is called when the Tool is triggered by:
+  [can we call this `trigger` then?]
   * Toolbar button click
   * keypress associated with the Tool Keymap
   * Call to navigation.click_tool(name)
 
-For `ToolBase` Tools, the activate method is called during `__init__`
+
+For `ToolBase` Tools, the activate method is called during `__init__`  [I don't understand. The `__init__` gets called when the tool object is created (and it gets registered with a particular `NavigationBase`/`Figure`/`canvas`.  The tool object then sits around doing nothing waiting to be triggered.  I can see wanting to remove one of these buttons, in which case it will need to be un-registered]
 
 **Available Tools**
  * ToolQuit
@@ -98,7 +100,7 @@ For `ToolBase` Tools, the activate method is called during `__init__`
 
 ### ToolPersistentBase(ToolBase)
 
-The main difference between `ToolPersistentBase` and `ToolBase` is that `__init__` method is called only the first time the tool is triggered. And its instance is automatically registered with `Navigation`. After that, every time the tool is triggered only `activate` method is called.
+The main difference between `ToolPersistentBase` and `ToolBase` is that `__init__` method is called only the first time the tool is triggered. And its instance is automatically registered with `Navigation`. After that, every time the tool is triggered only `activate` method is called.  [shouldn't `__init__` be called when the tool is created?
 
 `ToolPersistentBase` add the following methods
  * unregister(self, *args): Unregisters `self` from navigation tools instances. After a tool is unregistered, the next time it is triggered the `__init__` method will be called (and registered....). 
@@ -110,7 +112,8 @@ The main difference between `ToolPersistentBase` and `ToolBase` is that `__init_
 
 The **Toggleable** Tools, can capture keypress, mouse moves, and mouse button press
 
-It defines the following methods
+It defines the following methods [I would give them enable/disable methods, and make their `triggered` action to call their own `enable`] 
+
  * deactivate(self, event): Called when the tool is untoggled
 
 The following methods are defined and called if the tool locks the event from navigation by calling self.navigation.movelock/presslock/releaselock/keypresslock
