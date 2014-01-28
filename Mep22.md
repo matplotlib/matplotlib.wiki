@@ -153,7 +153,7 @@ Public methods for **Tool use**:
  * unregister(self, name): Removes the instance associated with `name` from the persistent tools. used by Tools and not directly by the User
 
 Private methods to be aware of for **Backend implementaiton**
- * _toolbar_callback(self, name): Called by the toolbar when button associated with `name` is pressed
+ * \_toolbar_callback(self, name): Called by the toolbar when button associated with `name` is pressed
 
 
 Methods from old NavigationToolbarBase
@@ -172,15 +172,13 @@ Methods from old NavigationToolbarBase
 Public methods for **User use**:
  * add_separator(self, pos): Add a separator to the toolbarbackends 
  * move_toolitem(self, pos_ini, pos_fin): Move a toolitem from pos_ini to pos_fin
-
-Private methods to be aware of for **Backend implementaiton**
- * _add_toolitem(self, name, description, image_file, position, toggle): Add a toolitem to the toolbar  [shouldn't this be taken care of by the `NavigationBase`?  I have the idea that this is just a gui front-end.  It knows what `NavigationBase` to look at and then just draws the tools that are set to be visible in the order they are listed in `NavigationBase`. TAC]
-[of course, my idea has issues with this TAC]
- * set_message(self, s): (From old NavigationToolbar) 
- * toggle(self, name, callback=False): Toggle a toggle button, if callback==False don't call navigation.toolbar_callback when toggling the button
- * remove_toolitem(self, name): Remove toolitem from toolbar [same confusion here as above, does this just make it invisible, just remove it from being visible, or really disconnect it from the figure TAC]
-
  * set_toolitem_visibility(self, name, visible): Toggle the visibility of a toolitem
+
+Methods for **Backend implementaiton**
+ * \_add_toolitem(self, name, description, image_file, position, toggle): Add a toolitem to the toolbar. This method is called from `navigation.add_tool` method
+ * set_message(self, s): (From old NavigationToolbar) 
+ * \_toggle(self, name, callback=False): Toggle a toggle button, if callback==False don't call `navigation._toolbar_callback` when toggling the button. This method is called from private method `navigation._handle_toggle`
+ * \_remove_toolitem(self, name): Remove toolitem from toolbar. This method is called from `navigation.remove_tool`
 
 
 Backward compatibility
