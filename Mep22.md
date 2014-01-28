@@ -62,7 +62,7 @@ The `ToolBase` has the following class attributes for configuration at definitio
 
  * keymap = None: Key(s) to be used to activate the tool
  * position = None: Where is it positionned in the toolbar. -1 = at the end, None = Not in the toolbar. 
-     The default tools are all ordered by their position in the Navigation default Tools array. This argument is mainly used by User created tools that are added after the Toolbar creation.
+     The default tools are all ordered by their position in the Navigation `_default_tools` array. This argument is mainly used by User created tools that are added after the Toolbar creation.
  * description = '': Small description of the tool
  * name = None: Short string that is used as reference (ID)
  * image = None: Image that is used in the toolbar
