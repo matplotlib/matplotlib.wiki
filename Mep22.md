@@ -61,13 +61,13 @@ Tools can have a graphical representation as the `SubplotTool` or not even be pr
 The `ToolBase` has the following class attributes for configuration at definition time
 
  * keymap = None: Key(s) to be used to activate the tool
- * position = None: Where is it positionned in the toolbar. -1 = at the end, None = Not in the toolbar
-     [this seems kind of fussy.  If you want to add or remove a tool in the middle you have to change a (possibly) many other tools.  It would be better to keep the order in a list in the toolbar classes TAC]
+ * position = None: Where is it positionned in the toolbar. -1 = at the end, None = Not in the toolbar. 
+     The default tools are all ordered by their position in the Navigation default Tools array. This argument is mainly used by User created tools that are added after the Toolbar creation.
  * description = '': Small description of the tool
  * name = None: Short string that is used as reference (ID)
  * image = None: Image that is used in the toolbar
  * toggle = False: Is a toggleable tool
- * persistent = False: If True, the instance of the Tool is registered with Navigation for reuse
+ * persistent = False: If True, the instance of the Tool is registered with Navigation for reuse. This is needed because some tools are keept alive in the background, for example SubplotTool.
  * cursor = None: Cursor to use when the tool is active
 
 The following instance attributes are set at instantiation:
