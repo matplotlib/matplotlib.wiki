@@ -139,8 +139,7 @@ Defines the following attributes
 
 [all of these locks make me a bit nervous, I think there should be a single lock for grabbing input. TAC]
 
-Defines the following new/modified methods
-Public methods for User use:
+Public methods for **User use**:
  * remove_tool(self, name): Removes tool from the navigation control.
  * add_tool(self, callback_class): Add a tool to the Navigation
  * list_tools(self): List the available tools with corresponding keymaps
@@ -150,12 +149,11 @@ Public methods for User use:
  * set_tool_keymap(self, name, *keys): Set the keys for the given tool
  * click_tool(self, name): convenient method to programatically click on Tools
 
-Public methods for Tool use:
+Public methods for **Tool use**:
  * unregister(self, name): Removes the instance associated with `name` from the persistent tools. used by Tools and not directly by the User
 
-Private methods to be aware of for Backend implementaiton
+Private methods to be aware of for **Backend implementaiton**
  * _toolbar_callback(self, name): Called by the toolbar when button associated with `name` is pressed
-
 
 
 Methods from old NavigationToolbarBase
@@ -171,14 +169,17 @@ Methods from old NavigationToolbarBase
 
 ### ToolbarBase
 
+Public methods for **User use**:
+ * add_separator(self, pos): Add a separator to the toolbarbackends 
+ * move_toolitem(self, pos_ini, pos_fin): Move a toolitem from pos_ini to pos_fin
 
-The basic methods are
- * add_toolitem(self, name, description, image_file, position, toggle): Add a toolitem to the toolbar  [shouldn't this be taken care of by the `NavigationBase`?  I have the idea that this is just a gui front-end.  It knows what `NavigationBase` to look at and then just draws the tools that are set to be visible in the order they are listed in `NavigationBase`. TAC]
- * add_separator(self, pos): Add a separator to the toolbarbackends [of course, my idea has issues with this TAC]
+Private methods to be aware of for **Backend implementaiton**
+ * _add_toolitem(self, name, description, image_file, position, toggle): Add a toolitem to the toolbar  [shouldn't this be taken care of by the `NavigationBase`?  I have the idea that this is just a gui front-end.  It knows what `NavigationBase` to look at and then just draws the tools that are set to be visible in the order they are listed in `NavigationBase`. TAC]
+[of course, my idea has issues with this TAC]
  * set_message(self, s): (From old NavigationToolbar) 
  * toggle(self, name, callback=False): Toggle a toggle button, if callback==False don't call navigation.toolbar_callback when toggling the button
  * remove_toolitem(self, name): Remove toolitem from toolbar [same confusion here as above, does this just make it invisible, just remove it from being visible, or really disconnect it from the figure TAC]
- * move_toolitem(self, pos_ini, pos_fin): Move a toolitem from pos_ini to pos_fin
+
  * set_toolitem_visibility(self, name, visible): Toggle the visibility of a toolitem
 
 
