@@ -80,7 +80,7 @@ The following instance attributes are set at instantiation:
   * keypress associated with the Tool Keymap
   * Call to navigation.click_tool(name)
 
-For `ToolBase` Tools, the activate method is called during __init__
+For `ToolBase` Tools, the activate method is called during `__init__`
 
 **Available Tools**
  * ToolQuit
@@ -98,10 +98,10 @@ For `ToolBase` Tools, the activate method is called during __init__
 
 ### ToolPersistentBase(ToolBase)
 
-The main difference between `ToolPersistentBase` and `ToolBase` is that it does not call `activate` at instantiation. It is called every time the tool is **activated** 
+The main difference between `ToolPersistentBase` and `ToolBase` is that `__init__` method is called only the first time the tool is triggered. And its instance is automatically registered with `Navigation`. After that, every time the tool is triggered only `activate` method is called.
 
 `ToolPersistentBase` add the following methods
- * unregister(self, *args): Unregisters `self` from navigation tool instances [Why not give this ability to `ToolBase` ? TAC]
+ * unregister(self, *args): Unregisters `self` from navigation tools instances. After a tool is unregistered, the next time it is triggered the `__init__` method will be called (and registered....). 
 
 **Available Tools**
  * ConfigureSubplotsBase
