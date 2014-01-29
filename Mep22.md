@@ -60,7 +60,7 @@ Tools can have a graphical representation as the `SubplotTool` or not even be pr
 
 The `ToolBase` has the following class attributes for configuration at definition time
 
- * keymap = None: Key(s) to be used to activate the tool
+ * keymap = None: Key(s) to be used to trigger the tool
  * position = None: Where is it positionned in the toolbar. -1 = at the end, None = Not in the toolbar. 
      The default tools are all ordered by their position in the Navigation `_default_tools` array. This argument is mainly used by User created tools that are added after the Toolbar creation.
  * description = '': Small description of the tool
@@ -75,14 +75,13 @@ The following instance attributes are set at instantiation:
  * navigation
 
 **Methods**
- * activate(self, event): This is the main method of the Tool, it is called when the Tool is triggered by:
-  [can we call this `trigger` then?]
+ * trigger(self, event): This is the main method of the Tool, it is called when the Tool is triggered by:
   * Toolbar button click
   * keypress associated with the Tool Keymap
-  * Call to navigation.click_tool(name)
+  * Call to navigation.trigger_tool(name)
 
-
-For `ToolBase` Tools, the activate method is called during `__init__`  [I don't understand. The `__init__` gets called when the tool object is created (and it gets registered with a particular `NavigationBase`/`Figure`/`canvas`.  The tool object then sits around doing nothing waiting to be triggered.  I can see wanting to remove one of these buttons, in which case it will need to be un-registered]
+For `ToolBase` Tools, the `tool.trigger` method is called during `ToolBase.__init__`. 
+The Tool object is only created when the tool is triggered.
 
 **Available Tools**
  * ToolQuit
