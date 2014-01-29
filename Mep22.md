@@ -114,12 +114,7 @@ The **Toggleable** Tools, can capture keypress, mouse moves, and mouse button pr
 It defines the following methods 
  * enable(self, event): Called by `ToolToggleBase.trigger` method
  * disable(self, event): Called when the tool is untoggled
-
-The following methods are defined and called if the tool locks the event from navigation by calling self.navigation.movelock/presslock/releaselock/keypresslock
- * mouse_move(self, event): Receives the motion_notify event
- * press(self, event): Receives the button_press event
- * release(self, event): Receives the button_release event
- * key_press(self, event): Receilves the key_press event
+ * toggled : **Property** True or False 
 
 **Available Tools**
  * ToolZoom
@@ -127,19 +122,16 @@ The following methods are defined and called if the tool locks the event from na
 
 ### NavigationBase
 
-
 Defines the following attributes
  * canvas: 
  * toolbar: Instance of the toolbar or None
  * views: Stack of view limits
  * positions: Stack of positions
- * keypresslock: Lock for the key_press_event
- * movelock: Lock for the motion_notify_event
- * presslock: Lock for the button_press_event
- * releaselock: Lock for the button_release_event
- * canvaslock: Lock for the canvas drawing
+ * keypresslock: Lock to know if the `canvas` key_press_event` is
+        available and process it
+ * messagelock: Lock to know if the message is available to write
 
-[all of these locks make me a bit nervous, I think there should be a single lock for grabbing input. TAC]
+[@tacaswell, reduced to 2 locks, that navigation actually needs, all the rest is to be handled directly by the tool]
 
 Public methods for **User use**:
  * remove_tool(self, name): Removes tool from the navigation control.
@@ -153,6 +145,7 @@ Public methods for **User use**:
 
 Public methods for **Tool use**:
  * unregister(self, name): Removes the instance associated with `name` from the persistent tools. used by Tools and not directly by the User
+ * remove_rubberband(self, *args): Remove the rubberband. (Before the tools to remove the rubberband called release, but this was kind of confusing)
 
 Private methods to be aware of for **Backend implementaiton**
  * \_toolbar_callback(self, name): Called by the toolbar when button associated with `name` is pressed
@@ -160,8 +153,6 @@ Private methods to be aware of for **Backend implementaiton**
 
 Methods from old NavigationToolbarBase
  * update(self)
- * release(self, event)
- * press(self, event)
  * draw(self)
  * dynamic_update(self)
  * set_cursor(self, cursor)
