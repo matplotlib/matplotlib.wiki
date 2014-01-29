@@ -99,7 +99,7 @@ The Tool object is only created when the tool is triggered.
 
 ### ToolPersistentBase(ToolBase)
 
-The main difference between `ToolPersistentBase` and `ToolBase` is that `__init__` method is called only the first time the tool is triggered. And its instance is automatically registered with `Navigation`. After that, every time the tool is triggered only `activate` method is called.  [shouldn't `__init__` be called when the tool is created?
+The main difference between `ToolPersistentBase` and `ToolBase` is that `ToolPersistentBase.__init__` method is called only the first time the tool is triggered. And its object is automatically registered with `Navigation`. After that, every time the tool is triggered only `tool.trigger` method is called. 
 
 `ToolPersistentBase` add the following methods
  * unregister(self, *args): Unregisters `self` from navigation tools instances. After a tool is unregistered, the next time it is triggered the `__init__` method will be called (and registered....). 
@@ -111,9 +111,9 @@ The main difference between `ToolPersistentBase` and `ToolBase` is that `__init_
 
 The **Toggleable** Tools, can capture keypress, mouse moves, and mouse button press
 
-It defines the following methods [I would give them enable/disable methods, and make their `triggered` action to call their own `enable`] 
-
- * deactivate(self, event): Called when the tool is untoggled
+It defines the following methods 
+ * enable(self, event): Called by `ToolToggleBase.trigger` method
+ * disable(self, event): Called when the tool is untoggled
 
 The following methods are defined and called if the tool locks the event from navigation by calling self.navigation.movelock/presslock/releaselock/keypresslock
  * mouse_move(self, event): Receives the motion_notify event
