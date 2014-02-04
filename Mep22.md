@@ -135,12 +135,12 @@ Defines the following attributes
 Public methods for **User use**:
  * remove_tool(self, name): Removes tool from the navigation control.
  * add_tool(self, callback_class): Add a tool to the Navigation
- * list_tools(self): List the available tools with corresponding keymaps
+ * list_tools(self): Print the list the available tools with corresponding keymaps
  * active_toggle(self): **Property** The currently toggled tool or None
  * instances(self): **Property** dictionary with the persistent tools instances that are registered
  * get_tool_keymap(self, name): Return a list of keys that are associated with the tool
  * set_tool_keymap(self, name, *keys): Set the keys for the given tool
- * click_tool(self, name): convenient method to programatically click on Tools
+ * trigger_tool(self, name): Method to programatically click on Tools
 
 Public methods for **Tool use**:
  * unregister(self, name): Removes the instance associated with `name` from the persistent tools. used by Tools and not directly by the User
