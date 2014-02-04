@@ -66,8 +66,6 @@ The `ToolBase` has the following class attributes for configuration at definitio
  * description = '': Small description of the tool
  * name = None: Short string that is used as reference (ID)
  * image = None: Image that is used in the toolbar
- * toggle = False: Is a toggleable tool
- * persistent = False: If True, the instance of the Tool is registered with Navigation for reuse. This is needed because some tools are keept alive in the background, for example SubplotTool.
  * cursor = None: Cursor to use when the tool is active
 
 The following instance attributes are set at instantiation:
@@ -79,6 +77,7 @@ The following instance attributes are set at instantiation:
   * Toolbar button click
   * keypress associated with the Tool Keymap
   * Call to navigation.trigger_tool(name)
+ * set_figure(self, figure): Set the figure and navigation attributes
 
 For `ToolBase` Tools, the `tool.trigger` method is called during `ToolBase.__init__`. 
 The Tool object is only created when the tool is triggered.
@@ -100,6 +99,8 @@ The Tool object is only created when the tool is triggered.
 ### ToolPersistentBase(ToolBase)
 
 The main difference between `ToolPersistentBase` and `ToolBase` is that `ToolPersistentBase.__init__` method is called only the first time the tool is triggered. And its object is automatically registered with `Navigation`. After that, every time the tool is triggered only `tool.trigger` method is called. 
+
+In other words: The instance of the Tool is registered with Navigation for reuse. This is needed because some tools are keept alive in the background, for example SubplotTool.
 
 `ToolPersistentBase` add the following methods
  * unregister(self, *args): Unregisters `self` from navigation tools instances. After a tool is unregistered, the next time it is triggered the `__init__` method will be called (and registered....). 
@@ -130,8 +131,6 @@ Defines the following attributes
  * keypresslock: Lock to know if the `canvas` key_press_event` is
         available and process it
  * messagelock: Lock to know if the message is available to write
-
-[@tacaswell, reduced to 2 locks, that navigation actually needs, all the rest is to be handled directly by the tool]
 
 Public methods for **User use**:
  * remove_tool(self, name): Removes tool from the navigation control.
