@@ -14,7 +14,7 @@ Branches and Pull requests
 --------------------------
 
 **Previous work**
-- https://github.com/matplotlib/matplotlib/pull/2465 TO-delete
+- https://github.com/matplotlib/matplotlib/pull/2465 **To-delete**
 
 
 Abstract
