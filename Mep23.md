@@ -30,7 +30,11 @@ This is and may continue to be the desired method of operation for most use case
 Sometimes when there are too many figures open at the same time, it is desirable to be able to group these under the same window https://github.com/matplotlib/matplotlib/issues/2194.
 
 The proposed solution modifies `FigureManagerBase` to contain and manage more than one `canvas`.
+The settings parameter `rcParams['backend.multifigure']` control when the **MultiFigure** behaviour is desired. 
 
+**Note**
+
+It is important to note, that the proposed solution, assumes that the `MEP22` is already in place.
 
 Implementation
 --------------
@@ -43,6 +47,7 @@ will add the following new methods
 * `move_canvas`: To move a canvas from one `FigureManager` to another.
 * `set_canvas_title`: To change the title associated with a specific canvas container
 * `get_canvas_title`: To get the title associated with a specific canvas container
+* `get_active_canvas`: To get the canvas that is in the foreground and is subject to the gui events.
 
 ### `new_figure_manager`
 To control which `FigureManager` will contain the new figures, an extra optional parameter `figuremanager` will be added, this parameter value will be passed to `new_figure_manager_given_figure`
@@ -52,6 +57,8 @@ To control which `FigureManager` will contain the new figures, an extra optional
 * If `figuremanager` parameter is give, this `FigureManager` object will be used instead of creating a new one.
 * If `rcParams['backend.multifigure'] == True`: The last `FigureManager` object will be used instead of creating a new one. 
 
+### Navigation
+Modifies the `NavigationBase` to keep a list of canvases, directing the actions to the active one
 
 Backward compatibility
 ----------------------
