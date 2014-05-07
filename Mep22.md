@@ -61,10 +61,8 @@ Tools can have a graphical representation as the `SubplotTool` or not even be pr
 The `ToolBase` has the following class attributes for configuration at definition time
 
  * keymap = None: Key(s) to be used to trigger the tool
- * position = None: Where is it positionned in the toolbar. -1 = at the end, None = Not in the toolbar. 
-     The default tools are all ordered by their position in the Navigation `_default_tools` array. This argument is mainly used by User created tools that are added after the Toolbar creation.
+ * intoolbar = True: Is the tool added to the toolbar
  * description = '': Small description of the tool
- * name = None: Short string that is used as reference (ID)
  * image = None: Image that is used in the toolbar
  * cursor = None: Cursor to use when the tool is active
 
@@ -125,6 +123,7 @@ It defines the following methods
 
 Defines the following attributes
  * canvas: 
+ * manager:
  * toolbar: Instance of the toolbar or None
  * views: Stack of view limits
  * positions: Stack of positions
@@ -133,18 +132,18 @@ Defines the following attributes
  * messagelock: Lock to know if the message is available to write
 
 Public methods for **User use**:
- * remove_tool(self, name): Removes tool from the navigation control.
- * add_tool(self, callback_class): Add a tool to the Navigation
- * list_tools(self): Print the list the available tools with corresponding keymaps
  * active_toggle(self): **Property** The currently toggled tool or None
- * instances(self): **Property** dictionary with the persistent tools instances that are registered
+ * add_tool(self, callback_class): Add a tool to the Navigation 
  * get_tool_keymap(self, name): Return a list of keys that are associated with the tool
+ * get_tools(self): Return a dict with available tools with corresponding keymaps, descriptions and classes
+ * instances(self): **Property** dictionary with the persistent tools instances that are registered
+ * remove_tool(self, name): Removes tool from the navigation control.
  * set_tool_keymap(self, name, *keys): Set the keys for the given tool
  * trigger_tool(self, name): Method to programatically click on Tools
 
 Public methods for **Tool use**:
  * unregister(self, name): Removes the instance associated with `name` from the persistent tools. used by Tools and not directly by the User
- * remove_rubberband(self, *args): Remove the rubberband. (Before the tools to remove the rubberband called release, but this was kind of confusing)
+ * remove_rubberband(self, *args): Remove the rubberband. 
 
 Private methods to be aware of for **Backend implementaiton**
  * \_toolbar_callback(self, name): Called by the toolbar when button associated with `name` is pressed
