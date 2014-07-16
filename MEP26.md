@@ -13,10 +13,6 @@ Status
 Branches and Pull requests
 --------------------------
 
-All development branches containing work on this MEP should be linked to from here.
-
-All pull requests submitted relating to this MEP should be linked to from here.  (A MEP does not need to be implemented in a single pull request if it makes sense to implement it in discrete phases).
-
 Abstract
 --------
 
