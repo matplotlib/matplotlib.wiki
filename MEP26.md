@@ -30,6 +30,8 @@ Detailed description
 Currently, the look and appearance of existing artist objects (figure, axes, Line2D etc...) can only be updated via `set_` and `get_` methods on the artist object, which is quite laborious, especially if no reference to the artist(s) has been stored. 
 The new style sheets introduced in 1.4 allow styling before a plot is created, but do not offer any means to dynamically update plots or distinguish between artists of the same type (i.e. to specifiy the `line color` and `line style` separately for differing `Line2D` objects).
 
+The initial development should concentrate on allowing styling of artist primitives (those `artists` that do not contain other `artists`), and further development could expand the CSS syntax rules and parser to allow more complex styling. See the appendix for a list of primitives
+
 The new methodology would require development of a number of steps:
 
 - A new stylesheet syntax (likely based on CSS) to allow selection of artists by type, class, id etc...
@@ -58,17 +60,19 @@ Select an `artist` by its `gid`:
 
     Line2D#myGID {attribute: value}
 
+The above selectors roughly correspond to their CSS counterparts (http://www.w3.org/TR/CSS21/selector.html)
+
+This is a potential addition for future development when we move beyond primitives:
 ##### Property Class selector
+
 select an `artist` property which itself is an `artist` (e.g. the `ylabel` property of `axes`):
 
     Axes.ylabel {attribute: value}
 
 In this case, the property is referred to by the property attribute, rather than the artist type (which in this case would be `Text`). 
 
-The above selectors roughly correspond to their CSS counterparts (http://www.w3.org/TR/CSS21/selector.html)
-
 #### Attributes and values
-`Attributes` are any valid (settable) property for the `artist` in question, with the exception of *property classes* (those properties which are themselves artists with settable properties).
+`Attributes` are any valid (settable) property for the `artist` in question.
 `Values` are any valid value for the property (Usually a string, number, array or list)
 
 
@@ -95,11 +99,22 @@ An `evaluator` class would then take the stylesheet rules and implement the visi
 
 Backward compatibility
 ----------------------
-
-This section describes the ways in which the MEP breaks backward incompatibility.
+Unknown as of yet
 
 Alternatives
 ------------
+No alternatives, but some of the ground covered here overlaps with MEP25, which may assist in this development
 
-If there were any alternative solutions to solving the same problem, they should be discussed here, along with a justification for the chosen approach.
+Appendix
+----------
+
+#### Matplotlib primitives
+This will form the initial selectors which stylesheets can use. 
+
+Line2D
+Text
+AxesImage
+FigureImage
+Patch
+
 
