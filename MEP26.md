@@ -111,10 +111,10 @@ Appendix
 #### Matplotlib primitives
 This will form the initial selectors which stylesheets can use. 
 
-Line2D
-Text
-AxesImage
-FigureImage
-Patch
+* Line2D
+* Text
+* AxesImage
+* FigureImage
+* Patch
 
 
