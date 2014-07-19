@@ -42,10 +42,32 @@ The new methodology would require development of a number of steps:
 Implementation
 ---------------
 For initial development, I suggest developing a syntax based on a much (much much) simplified version of CSS. I am in favour of dubbing this Artist Style Sheets :+1: :
+
+### BNF Grammar
+I propose a very simple syntax to implement initially (like a proof of concept), which can be expanded upon in the future. The BNF form of the syntax is given below and then explained:
+
+    RuleSet ::= SelectorSequence "{"Declaration"}"
+
+    SelectorSequence :: = Selector {"," Selector}
+
+    Declaration ::= propName":" propValue";"
+
+    Selector ::= ArtistIdent{"#"Ident}
+
+    propName ::= Ident
+
+    propValue ::= Ident | Number | Colour | "None"
+
+`ArtistIdent`, `Ident`, `Number` and `Colour` are tokens (the basic building blocks of the expression) which are defined by regular expressions.
+
 ### Syntax
-A CSS stylesheet consists of a series of *rules* in hierarchical order (rules are applied from top to bottom). Each rule follows the syntax:
+A CSS stylesheet consists of a series of *rule sets* in hierarchical order (rules are applied from top to bottom). Each rule follows the syntax:
 
     selector {attribute: value;}
+
+Each rule can have any number of `attribute`:`value` pairs, and a stylesheet can have any number of rules.
+
+The initial syntax is designed only for `artist` primitives. It does not address the question of how to set properties on `container` types (whose properties may themselves be `artists` with settable properties), however, a future solution to this could simply be nested `RuleSet`s 
 
 #### Selectors
 Selectors define the object to which the attribute updates should be applied. As a starting point, I propose just 2 selectors to use in initial development:
@@ -55,26 +77,25 @@ Select an `artist` by it's type. E.g `Line2D` or `Text`:
 
     Line2D {attribute: value}
 
+The regex for matching the artist type selector (`ArtistIdent` in the BNF grammar) would be:
+
+    ArtistIdent = r'(?P<ArtistIdent>\bLine2D\b|\bText\b|\bAxesImage\b|\bFigureImage\b|\bPatch\b)'
+
 ##### GID selector
 Select an `artist` by its `gid`:
 
     Line2D#myGID {attribute: value}
 
+A `gid` can be any string, so the regex could be as follows:
+
+    Ident = r'(?P<Ident>[a-zA-Z_][a-zA-Z_0-9]*)'     
+
+
 The above selectors roughly correspond to their CSS counterparts (http://www.w3.org/TR/CSS21/selector.html)
-
-This is a potential addition for future development when we move beyond primitives:
-##### Property Class selector
-
-select an `artist` property which itself is an `artist` (e.g. the `ylabel` property of `axes`):
-
-    Axes.ylabel {attribute: value}
-
-In this case, the property is referred to by the property attribute, rather than the artist type (which in this case would be `Text`). 
 
 #### Attributes and values
 `Attributes` are any valid (settable) property for the `artist` in question.
-`Values` are any valid value for the property (Usually a string, number, array or list)
-
+`Values` are any valid value for the property (Usually a string, or number).
 
 ### Parsing
 Parsing would consist of breaking the stylesheet into tokens (the python cookbook gives a nice tokenizing recipe on page 66), applying the syntax rules and constructing a `Tree`. This requires defining the grammar of the stylesheet (again, we can borrow from CSS) and writing a parser. Happily, there is a recipe for this in the python cookbook aswell.
