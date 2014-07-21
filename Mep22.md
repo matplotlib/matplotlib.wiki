@@ -183,7 +183,13 @@ With this parameter, it makes it transparent to anyone using the existing backen
 
 Alternatives
 ------------
+More comments on the above, as it looks good, but with a few modifications.
+We should ensure separation between the Tool and the activation of the tool.  For this reason, we should not have an "intoolbar" attribute for a tool.  This works from an OOP point of view, as well as a practical point of view for the future, i.e. what if we have more then one toolbar?  Which one do we use?
 
+Going deeper into tools, I see different types of Tool available:
+* Immediate Global One-shot, i.e. a tool that activates, executes and then deactivates in one fell swoop, acting globally, i.e. no coords needed.  This would include the back/forward/exit buttons as well as tools that open a modal dialogue box.
+* Delayed One-shot Point Location
+* Delayed One-shot Area Location
+* Multiple Point/Drag Location
 
-
-
+The name of ``NavigationBase'' seems a bit odd, or at least very specific for the types of tool not just navigational tools, I propose naming this as ``ToolManager''.  This IMO should also track the state of all tools in the figure, say for example we click on a tool, in doing so for the most part, we want to automatically deactivate the currently selected tool, the ToolManager would do this.  The tool itself should know whether we can have multiple tools selected at the same time, and the ToolManager should check this before deactivating.
