@@ -44,13 +44,15 @@ Implementation
 --------------
 
 1. Create base ``Controller`` objects that are able to manage ``Artist`` objects (e.g., ``Hist``)
-2. Write in protocols for the ``Controller`` to both *update* the model and *get updates* from each ``Artist`` it knows about.
+2. Write in protocols for the ``Controller`` to *update* the model.
 3. Create method by which a json object can be assembled from the ``Controllers``
 4. Deal with serializing the unserializable aspects of a figure (e.g., non-affine transforms?)
 5. Be able to instantiate from a serialized representation
 6. Reimplement the existing pyplot and Axes method, e.g. ``pyplot.hist`` and ``Axes.hist`` in terms of the new controller class.
 
 > @theengineer: in #2 above, what do you mean by *get updates* from each ``Artist``?
+
+^ Yup. The ``Controller`` *shouldn't* need to get updated. This just happens in #3. Delete comments when you see this.
 
 Backward compatibility
 ----------------------
