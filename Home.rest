@@ -44,6 +44,11 @@ Scipy 2013
 - [[SciPy 2013 BOF Notes]] 
 - [[SciPy 2013 Sprinting notes]]
 
+Scipy 2014
+``````````
+
+- [[SciPy 2014 BOF Notes]] 
+
 Hangouts
 ````````
 - [[MEP19 Continuous Integration hangout]] August 15, 2013
