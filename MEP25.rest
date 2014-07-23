@@ -33,9 +33,11 @@ The ``Controller`` must be able to export the information that it's carrying abo
 - This might be annoying to do, non-specified kwargs are pulled from the rcParams object which is in turn created from reading a user specified file and can be dynamically changed at run time.  I suppose we could keep a dict of default defaults and compare against that. Not clear how this will interact with the style sheet [[MEP26]] - @tacaswell
 
 Additional Notes:
+
 * The `raw data` does not necessarily need to be a ``list``, ``ndarray``, etc. Rather, it can more abstractly just have a method to yield data when needed.
 
 Use Cases:
+
 * Export all necessary information to recreate a matplotlib representation as json
 * Serializing a matplotlib figure, saving it, and being able to rerun later.
 * Any other source sending an appropriately formatted representation to matplotlib to open
