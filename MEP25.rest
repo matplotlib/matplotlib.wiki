@@ -36,6 +36,8 @@ Additional Notes:
 
 * The `raw data` does not necessarily need to be a ``list``, ``ndarray``, etc. Rather, it can more abstractly just have a method to yield data when needed.
 
+* Because the ``Controller`` will contain extra information that users may not want to keep around, it should *not* be created by default. You should be able to both (a) instantiate a ``Controller`` with a figure and (b) build a figure with a ``Controller``.
+
 Use Cases:
 
 * Export all necessary information to recreate a matplotlib representation as json
@@ -71,7 +73,14 @@ Implementation
 --------------
 
 1. Create base ``Controller`` objects that are able to manage ``Artist`` objects (e.g., ``Hist``)
+
+    * initialization should happen via unpacking ``**``, so we need a copy of call signature parameter for the ``Artist`` we're ultimately trying to control. Unfortunate hard-coded repetition...
+    * should the additional ``**kwargs`` accepted by each ``Artist`` be tracked at the ``Controller``
+
 2. Write in protocols for the ``Controller`` to *update* the model.
+
+    * how should containers be dealt with? E.g., what happens to old patches when we re-bin a histogram?
+
 3. Create method by which a json object can be assembled from the ``Controllers``
 4. Deal with serializing the unserializable aspects of a figure (e.g., non-affine transforms?)
 5. Be able to instantiate from a serialized representation
