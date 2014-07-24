@@ -42,6 +42,31 @@ Use Cases:
 * Serializing a matplotlib figure, saving it, and being able to rerun later.
 * Any other source sending an appropriately formatted representation to matplotlib to open
 
+Examples
+--------
+Here are some examples of what the controllers should be able to do.
+
+1. Instantiate a matplotlib figure from a serialized representation (e.g., JSON): ::
+
+    import json
+    from matplotlib.controllers import Controller
+    with open('my_figure') as f:
+        o = json.load(f)
+    c = Controller(o)
+    fig = c.figure
+
+2. Manage artists from the controller (e.g., Line2D): ::
+
+    # not really sure how this should look
+    c.axes[0].lines[0].color = 'b'
+    # ?
+
+3. Export serializable figure representation: ::
+
+    o = c.to_json()
+    # or... we should be able to throw a figure object in there too
+    o = Controller.to_json(mpl_fig)
+
 Implementation
 --------------
 
