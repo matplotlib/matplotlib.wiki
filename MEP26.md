@@ -30,7 +30,7 @@ Detailed description
 Currently, the look and appearance of existing artist objects (figure, axes, Line2D etc...) can only be updated via `set_` and `get_` methods on the artist object, which is quite laborious, especially if no reference to the artist(s) has been stored. 
 The new style sheets introduced in 1.4 allow styling before a plot is created, but do not offer any means to dynamically update plots or distinguish between artists of the same type (i.e. to specifiy the `line color` and `line style` separately for differing `Line2D` objects).
 
-The initial development should concentrate on allowing styling of artist primitives (those `artists` that do not contain other `artists`), and further development could expand the CSS syntax rules and parser to allow more complex styling. See the appendix for a list of primitives
+The initial development should concentrate on allowing styling of artist primitives (those `artists` that do not contain other `artists`), and further development could expand the CSS syntax rules and parser to allow more complex styling. See the appendix for a list of primitives.
 
 The new methodology would require development of a number of steps:
 
@@ -41,6 +41,15 @@ The new methodology would require development of a number of steps:
 
 Implementation
 ---------------
+
+It will be easiest to allow a '3rd party' to modify/set the style of an artist if the 'style' is created as a separate class and store against the artist as a property.
+The `GraphicsContext`class already provides a the basis of a `Style`class and an artists `draw`method can be refactored to use the `Style`class rather than setting up it's own `GraphicsContext` and transferring it's style-related properties to it.
+A minimal example of how this could be implemented is shown here:
+https://github.com/JamesRamm/mpl_experiment
+
+IMO, this will also make the API and code base much neater as individual get/set methods for artist style properties are now redundant...
+Indirectly related would be a general drive to replace get/set methods with properties. Implementing the style class with properties would be a big stride toward this...
+
 For initial development, I suggest developing a syntax based on a much (much much) simplified version of CSS. I am in favour of dubbing this Artist Style Sheets :+1: :
 
 ### BNF Grammar
@@ -120,7 +129,8 @@ An `evaluator` class would then take the stylesheet rules and implement the visi
 
 Backward compatibility
 ----------------------
-Unknown as of yet
+Implementing a seperate `Style`class would break backward compatibility as many get/set methods on an artist would become redundant.
+While it would be possible to alter these methods to hook into the `Style`class (stored as a property against the artist), I would be in favour of simply removing them to both neaten/simplify the codebase and to provide a simple, uncluttered API...
 
 Alternatives
 ------------
