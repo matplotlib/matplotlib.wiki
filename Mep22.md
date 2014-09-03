@@ -76,9 +76,7 @@ The following instance attributes are set at instantiation:
   * keypress associated with the Tool Keymap
   * Call to navigation.trigger_tool(name)
  * set_figure(self, figure): Set the figure and navigation attributes
-
-For `ToolBase` Tools, the `tool.trigger` method is called during `ToolBase.__init__`. 
-The Tool object is only created when the tool is triggered.
+ * unregister(self, *args): Unregisters `self` from navigation tools instances and remove it from toolbar if present 
 
 **Available Tools**
  * ToolQuit
@@ -92,21 +90,10 @@ The Tool object is only created when the tool is triggered.
  * ToolBack
  * ToolForward
  * SaveFigureBase
-
-
-### ToolPersistentBase(ToolBase)
-
-The main difference between `ToolPersistentBase` and `ToolBase` is that `ToolPersistentBase.__init__` method is called only the first time the tool is triggered. And its object is automatically registered with `Navigation`. After that, every time the tool is triggered only `tool.trigger` method is called. 
-
-In other words: The instance of the Tool is registered with Navigation for reuse. This is needed because some tools are keept alive in the background, for example SubplotTool.
-
-`ToolPersistentBase` add the following methods
- * unregister(self, *args): Unregisters `self` from navigation tools instances. After a tool is unregistered, the next time it is triggered the `__init__` method will be called (and registered....). 
-
-**Available Tools**
  * ConfigureSubplotsBase
 
-### ToolToggleBase(ToolPersistentBase)
+
+### ToolToggleBase(ToolBase)
 
 The **Toggleable** Tools, can capture keypress, mouse moves, and mouse button press
 
