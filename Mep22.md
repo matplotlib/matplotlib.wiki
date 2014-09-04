@@ -76,7 +76,7 @@ The following instance attributes are set at instantiation:
   * keypress associated with the Tool Keymap
   * Call to navigation.trigger_tool(name)
  * set_figure(self, figure): Set the figure and navigation attributes
- * unregister(self, *args): Unregisters `self` from navigation tools instances and remove it from toolbar if present 
+ * destroy(self, *args): Destroy the `Tool` graphical interface (if exists)
 
 **Available Tools**
  * ToolQuit
@@ -112,8 +112,6 @@ Defines the following attributes
  * canvas: 
  * manager:
  * toolbar: Instance of the toolbar or None
- * views: Stack of view limits
- * positions: Stack of positions
  * keypresslock: Lock to know if the `canvas` key_press_event` is
         available and process it
  * messagelock: Lock to know if the message is available to write
@@ -122,14 +120,12 @@ Public methods for **User use**:
  * active_toggle(self): **Property** The currently toggled tool or None
  * add_tool(self, callback_class): Add a tool to the Navigation 
  * get_tool_keymap(self, name): Return a list of keys that are associated with the tool
- * get_tools(self): Return a dict with available tools with corresponding keymaps, descriptions and classes
- * instances(self): **Property** dictionary with the persistent tools instances that are registered
+ * get_tools(self): Return a dict with available tools with corresponding keymaps, descriptions and objects
  * remove_tool(self, name): Removes tool from the navigation control.
  * set_tool_keymap(self, name, *keys): Set the keys for the given tool
  * trigger_tool(self, name): Method to programatically click on Tools
 
 Public methods for **Tool use**:
- * unregister(self, name): Removes the instance associated with `name` from the persistent tools. used by Tools and not directly by the User
  * remove_rubberband(self, *args): Remove the rubberband. 
 
 Private methods to be aware of for **Backend implementaiton**
@@ -137,12 +133,7 @@ Private methods to be aware of for **Backend implementaiton**
 
 
 Methods from old NavigationToolbarBase
- * update(self)
- * draw(self)
- * dynamic_update(self)
  * set_cursor(self, cursor)
- * update_view(self)
- * push_current(self)
  * draw_rubberband(self, event, x0, y0, x1, y1)
 
 ### ToolbarBase
@@ -168,8 +159,9 @@ With this parameter, it makes it transparent to anyone using the existing backen
 
 [@pelson comment: This also gives us an opportunity to avoid needing to implement all of this in the same PR - some backends can potentially exist without the new functionality for a short while (but it must be done at some point).]
 
-Alternatives
+Comments
 ------------
+[@OceanWolf]
 More comments on the above, as it looks good, but with a few modifications.
 We should ensure separation between the Tool and the activation of the tool.  For this reason, we should not have an "intoolbar" attribute for a tool.  This works from an OOP point of view, as well as a practical point of view for the future, i.e. what if we have more then one toolbar?  Which one do we use?
 
