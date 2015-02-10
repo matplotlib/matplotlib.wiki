@@ -19,7 +19,8 @@ Previous work
 
 Pull Requests:
  * Removing the NavigationToolbar classes https://github.com/matplotlib/matplotlib/pull/2740 **CLOSED**
- * Keeping the NavigationToolbar classes https://github.com/matplotlib/matplotlib/pull/2759
+ * Keeping the NavigationToolbar classes https://github.com/matplotlib/matplotlib/pull/2759 **CLOSED**
+ * Navigation by events: https://github.com/matplotlib/matplotlib/pull/3652
 
 Abstract
 --------
@@ -61,13 +62,11 @@ Tools can have a graphical representation as the `SubplotTool` or not even be pr
 The `ToolBase` has the following class attributes for configuration at definition time
 
  * keymap = None: Key(s) to be used to trigger the tool
- * intoolbar = True: Is the tool added to the toolbar
  * description = '': Small description of the tool
  * image = None: Image that is used in the toolbar
- * cursor = None: Cursor to use when the tool is active
 
 The following instance attributes are set at instantiation:
- * figure
+ * name
  * navigation
 
 **Methods**
@@ -95,6 +94,11 @@ The following instance attributes are set at instantiation:
 
 ### ToolToggleBase(ToolBase)
 
+The `ToolToggleBase` has the following class attributes for configuration at definition time
+
+ * radio_group = None: Attribute to group 'radio' like tools (mutually exclusive)
+ * cursor = None: Cursor to use when the tool is active
+
 The **Toggleable** Tools, can capture keypress, mouse moves, and mouse button press
 
 It defines the following methods 
@@ -110,44 +114,34 @@ It defines the following methods
 
 Defines the following attributes
  * canvas: 
- * manager:
- * toolbar: Instance of the toolbar or None
  * keypresslock: Lock to know if the `canvas` key_press_event` is
         available and process it
  * messagelock: Lock to know if the message is available to write
 
 Public methods for **User use**:
- * active_toggle(self): **Property** The currently toggled tool or None
- * add_tool(self, callback_class): Add a tool to the Navigation 
+ * nav_connect(self, s, func): Connect to to navigation for events
+ * nav_disconnect(self, cid): Disconnect from navigation event
+ * message_event(self, message, sender=None): Emit a tool_message_event event
+ * active_toggle(self): **Property** The currently toggled tools or None
  * get_tool_keymap(self, name): Return a list of keys that are associated with the tool
- * get_tools(self): Return a dict with available tools with corresponding keymaps, descriptions and objects
- * remove_tool(self, name): Removes tool from the navigation control.
  * set_tool_keymap(self, name, *keys): Set the keys for the given tool
- * trigger_tool(self, name): Method to programatically click on Tools
+ * remove_tool(self, name): Removes tool from the navigation control.
+ * add_tools(self, tools): Add multiple tools to `Navigation`
+ * add_tool(self, name, tool, group=None, position=None): Add a tool to the Navigation 
+ * tool_trigger_event(self, name, sender=None, canvasevent=None, data=None): Trigger a tool and fire the event
 
-Public methods for **Tool use**:
- * remove_rubberband(self, *args): Remove the rubberband. 
-
-Private methods to be aware of for **Backend implementaiton**
- * \_toolbar_callback(self, name): Called by the toolbar when button associated with `name` is pressed
+ * tools(self) **Property**: Return a dict with available tools with corresponding keymaps, descriptions and objects
+ * get_tool(self, name): Return the tool object
 
 
-Methods from old NavigationToolbarBase
- * set_cursor(self, cursor)
- * draw_rubberband(self, event, x0, y0, x1, y1)
 
 ### ToolbarBase
 
-Public methods for **User use**:
- * add_separator(self, pos): Add a separator to the toolbarbackends 
- * move_toolitem(self, pos_ini, pos_fin): Move a toolitem from pos_ini to pos_fin
- * set_toolitem_visibility(self, name, visible): Toggle the visibility of a toolitem
-
 Methods for **Backend implementaiton**
- * \_add_toolitem(self, name, description, image_file, position, toggle): Add a toolitem to the toolbar. This method is called from `navigation.add_tool` method
- * set_message(self, s): (From old NavigationToolbar) 
- * \_toggle(self, name, callback=False): Toggle a toggle button, if callback==False don't call `navigation._toolbar_callback` when toggling the button. This method is called from private method `navigation._handle_toggle`
- * \_remove_toolitem(self, name): Remove toolitem from toolbar. This method is called from `navigation.remove_tool`
+ * add_toolitem(self, name, group, position, image, description, toggle): Add a toolitem to the toolbar. This method is a callback from `tool_added_event` (emited by navigation)
+ * set_message(self, s): Display a message on toolbar or in status bar
+ * toggle_toolitem(self, name): Toggle the toolitem without firing event.
+ * remove_toolitem(self, name): Remove a toolitem from the `Toolbar`
 
 
 Backward compatibility
@@ -158,17 +152,3 @@ For backward compatibility added a 'navigation' key to `rcsetup.validate_toolbar
 With this parameter, it makes it transparent to anyone using the existing backends.
 
 [@pelson comment: This also gives us an opportunity to avoid needing to implement all of this in the same PR - some backends can potentially exist without the new functionality for a short while (but it must be done at some point).]
-
-Comments
-------------
-[@OceanWolf]
-More comments on the above, as it looks good, but with a few modifications.
-We should ensure separation between the Tool and the activation of the tool.  For this reason, we should not have an "intoolbar" attribute for a tool.  This works from an OOP point of view, as well as a practical point of view for the future, i.e. what if we have more then one toolbar?  Which one do we use?
-
-Going deeper into tools, I see different types of Tool available:
-* Immediate Global One-shot, i.e. a tool that activates, executes and then deactivates in one fell swoop, acting globally, i.e. no coords needed.  This would include the back/forward/exit buttons as well as tools that open a modal dialogue box.
-* Delayed One-shot Point Location
-* Delayed One-shot Area Location
-* Multiple Point/Drag Location
-
-The name of ``NavigationBase'' seems a bit odd, or at least very specific for the types of tool not just navigational tools, I propose naming this as ``ToolManager''.  This IMO should also track the state of all tools in the figure, say for example we click on a tool, in doing so for the most part, we want to automatically deactivate the currently selected tool, the ToolManager would do this.  The tool itself should know whether we can have multiple tools selected at the same time, and the ToolManager should check this before deactivating.
