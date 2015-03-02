@@ -53,7 +53,7 @@ Implementation
 
 The description of this MEP gives us most of the solution:
 
-1. To remove the windowing aspect out of ``FigureManagerBase`` letting it simply wrap this new class along with the other backend classes.  Create a new ``WindowBase`` class that can handle this functionality, with pass-through methods to ``WindowBase``.
+1. To remove the windowing aspect out of ``FigureManagerBase`` letting it simply wrap this new class along with the other backend classes.  Create a new ``WindowBase`` class that can handle this functionality, with pass-through methods to ``WindowBase``.  Classes that extend from ``WindowBase`` should also extend from the GUI specific window class to ensure backward compatibility (``manager.window == manager.window``).
 2. Refactor the mainloop of ``ShowBase`` into ``MainLoopBase``, which encapsulates the end of the loop as well.  We give an instance of ``MainLoop`` to ``FigureManager`` as a key unlock the exit method (requiring all keys returned before the loop can die).  Note this opens the possibility for multiple backends to run concurrently.
 3. Now that ``FigureManagerBase`` has no backend specifics in it, to rename it to ``FigureManager``, and move to a new file ``backend_managers.py`` noting that:
     1. This allows us to break up the conversion of backends into separate PRs as we can keep the existing ``FigureManagerBase`` class and its dependencies intact.
