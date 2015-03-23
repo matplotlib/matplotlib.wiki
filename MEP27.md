@@ -91,6 +91,13 @@ As we leave all backend code intact, only adding missing methods to existing cla
 
 I would envision that the classes made obsolete by this refactor get deprecated and removed on the same timetable as ``NavigationToolbar2``.
 
+backend | manager.resize(w,h) | Extra
+------- | ------------------- | -----
+gtk3 | window
+Tk | canvas
+Qt | window
+Wx | canvas | FigureManagerWx had ``frame`` as an alias to window, so this also breaks BC.
+
 
 Alternatives
 ------------
