@@ -70,6 +70,8 @@ show_popup | show_poup | :no_entry: | Not used anywhere in mpl, and does nothing
 get_window_title | :arrow_right: | get_window_title
 set_window_title | :arrow_right: | set_window_title
 :no_entry: | _get_toolbar | :no_entry: | A common method to all subclasses of FigureManagerBase
+:no_entry: | :no_entry: | set_default_size
+:no_entry: | :no_entry: | add_element_to_window
 
 ShowBase | MainLoopBase | Notes
 -------- | ------------ | -----
