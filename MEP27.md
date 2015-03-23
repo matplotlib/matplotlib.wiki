@@ -53,13 +53,29 @@ Implementation
 
 The description of this MEP gives us most of the solution:
 
-1. To remove the windowing aspect out of ``FigureManagerBase`` letting it simply wrap this new class along with the other backend classes.  Create a new ``WindowBase`` class that can handle this functionality, with pass-through methods to ``WindowBase``.  Classes that extend from ``WindowBase`` should also extend from the GUI specific window class to ensure backward compatibility (``manager.window == manager.window``).
+1. To remove the windowing aspect out of ``FigureManagerBase`` letting it simply wrap this new class along with the other backend classes.  Create a new ``WindowBase`` class that can handle this functionality, with pass-through methods (:arrow_right:) to ``WindowBase``.  Classes that subclass ``WindowBase`` should also subclass the GUI specific window class to ensure backward compatibility (``manager.window == manager.window``).
 2. Refactor the mainloop of ``ShowBase`` into ``MainLoopBase``, which encapsulates the end of the loop as well.  We give an instance of ``MainLoop`` to ``FigureManager`` as a key unlock the exit method (requiring all keys returned before the loop can die).  Note this opens the possibility for multiple backends to run concurrently.
 3. Now that ``FigureManagerBase`` has no backend specifics in it, to rename it to ``FigureManager``, and move to a new file ``backend_managers.py`` noting that:
     1. This allows us to break up the conversion of backends into separate PRs as we can keep the existing ``FigureManagerBase`` class and its dependencies intact.
     2. and this also anticipates MEP22 where the new ``NavigationBase`` has morphed into a backend independent ``ToolManager``.
-3. With just one ``FigureManager`` class, we create a new ``new_figure_manager``, we don't actually need this, but it fullfills as a stopgap measure for backward compatibility.
 
+FigureManagerBase(canvas, num) | FigureManager(figure, num) | ``WindowBase(title)`` | Notes
+----------------- | ------------- | ---------- | -----
+show | :arrow_right: | show
+destroy | calls destroy on all components | destroy
+full_screen_toggle | handles logic | set_fullscreen
+resize | :arrow_right: | resize
+key_press | key_press | :no_entry:
+show_popup | show_poup | :no_entry: | Not used anywhere in mpl, and does nothing.
+get_window_title | :arrow_right: | get_window_title
+set_window_title | :arrow_right: | set_window_title
+:no_entry: | _get_toolbar | :no_entry: | A common method to all subclasses of FigureManagerBase
+
+ShowBase | MainLoopBase | Notes
+-------- | ------------ | -----
+mainloop | begin
+:no_entry: | end  | Gets called automagically when no more instances of the subclass exist
+__call__  | :no_entry: | Method moved to Gcf.show_all
 
 Future compatibility
 ----------------------
@@ -84,4 +100,5 @@ If there were any alternative solutions to solving the same problem, they should
 Questions
 ---------
 
-Can you elaborate on how to run multiple backends concurrently?
+Mdehoon: Can you elaborate on how to run multiple backends concurrently?
+OceanWolf: @mdehoon, as I say, not for this MEP, but I see it this as opening it up as a future possibility.  Basically the ``MainLoopBase`` class acts a per backend Gcf, in this MEP it tracks the number of figures open per backend, and manages the mainloops for those backends.  It closes the backend specific mainloop when it detects that no figures remain open for that backend.  Because of this I imagine that with only a small amount of tweaking that we can do full-multi-backend matplotlib.  No idea yet why one would want to, but I leave the possibility there in MainLoopBase.  With all the backend-code specifics refactored out of ``FigureManager`` also aids in this, one manager to rule them (the backends) all.
