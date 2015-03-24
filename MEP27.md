@@ -46,7 +46,7 @@ This combines backend specific code ``self.set_window_title(title)`` with matplo
 
 2. ``ShowBase`` has two jobs:
     1. It has the job of going through all figure managers registered in ``_pylab_helpers.Gcf`` and telling them to show themselves.
-    2. And secondly it has the job of starting a mainloop in the backend to block the main programme and thus keep the figures from dying.
+    2. And secondly it has the job of performing the backend specific ``mainloop`` to block the main programme and thus keep the figures from dying.
 
 Implementation
 --------------
