@@ -110,5 +110,7 @@ Questions
 ---------
 
 Mdehoon: Can you elaborate on how to run multiple backends concurrently?
+
 OceanWolf: @mdehoon, as I say, not for this MEP, but I see it this as opening it up as a future possibility.  Basically the ``MainLoopBase`` class acts a per backend Gcf, in this MEP it tracks the number of figures open per backend, and manages the mainloops for those backends.  It closes the backend specific mainloop when it detects that no figures remain open for that backend.  Because of this I imagine that with only a small amount of tweaking that we can do full-multi-backend matplotlib.  No idea yet why one would want to, but I leave the possibility there in MainLoopBase.  With all the backend-code specifics refactored out of ``FigureManager`` also aids in this, one manager to rule them (the backends) all.
+
 Mdehoon: @OceanWolf, OK, thanks for the explanation. Having a uniform API for the backends is very important for the maintainability of matplotlib. I think this MEP is a step in the right direction.
