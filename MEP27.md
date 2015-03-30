@@ -99,6 +99,7 @@ gtk3 | window
 Tk | canvas
 Qt | window
 Wx | canvas | FigureManagerWx had ``frame`` as an alias to window, so this also breaks BC.
+WebAgg | canvas
 
 
 Alternatives
