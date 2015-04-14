@@ -34,7 +34,7 @@ New MEPs should be created based on the [[MEPTemplate]].
 - *Discussion* [[MEP24]]: Negative values in polar plots
 - *Discussion* [[MEP25]]: Data Controller layer
 - *Discussion* [[MEP26]]: Artist Style Sheet
-- *Progress* [[MEP27]]: Backend Refactor (Gcf)
+- *Progress* [MEP27](https://github.com/matplotlib/matplotlib/blob/b4660fcfef0526dedbb1d1f416d2880f51ef769e/doc/devel/MEP/MEP27.rst): Backend Refactor (Gcf)
 
 Meetings and Sprints
 --------------------
