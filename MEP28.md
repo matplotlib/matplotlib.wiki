@@ -58,13 +58,14 @@ rgba = (1, 0, 0, 0.5) # red, 50% transparent
 gc.set_alpha(a)
 gc.set_foreground(rgba, isRGBA=True)
 ```
-results in an alpha value of 0.7 being used; the 0.5 in rgba is ignored. While this is a trivial example, cases where `gc.set_alpha` and `gc.set_foreground` appear in distant parts of the code (e.g. in different functions) it may not be obvious to the programmer that the alpha component of rgba is ignored.
+results in an alpha value of 0.7 being used; the 0.5 in rgba is ignored. While this is a trivial example, in cases where `gc.set_alpha` and `gc.set_foreground` appear in distant parts of the code (e.g. in different functions) it may not be obvious to the programmer that the alpha component of rgba is ignored.
 
 Note that if in a particular case the programmer wants `gc.set_alpha` to override the alpha component in rgba, then simply passing the first three components of rgba will achieve the desired effect:
 ```python
 gc.set_alpha(a)
 gc.set_foreground(rgba[:3], isRGBA=True)
 ```
+results in an alpha value of 0.7 being used.
 
 ### Actual usage of forced alpha in matplotlib
 
@@ -91,7 +92,7 @@ Implementation
 Backward compatibility
 ----------------------
 
-The proposal changes the graphics context, which is part of the internal API of matplotlib and is not expected to affect end users.
+The proposal changes the usage of the graphics context only. Since the graphics context is part of the internal API of matplotlib, this proposal is not expected to affect end users.
 
 Alternatives
 ------------
