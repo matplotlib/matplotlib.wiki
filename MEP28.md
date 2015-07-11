@@ -23,8 +23,10 @@ To set the transparency (alpha component) of a graphics context, either `gc.set_
 Detailed description
 --------------------
 
-* Current API definition of `gc.set_alpha` and `gc.set_foreground`
-* Actual usage of forced alpha in matplotlib
+### Current API definition of `gc.set_alpha` and `gc.set_foreground`
+
+### Actual usage of forced alpha in matplotlib
+
 Calls to `gc.set_alpha` are made in:
   * In lib/matplotlib/image.py, in the `draw` methods of `_AxesImageBase`, `PcolorImage`, `FigureImage`, and `BboxImage`;
   * In lib/matplotlib/lines.py, in the `draw` method of `Line2D` (five calls total);
@@ -32,9 +34,12 @@ Calls to `gc.set_alpha` are made in:
   * In lib/matplotlib/patheffects.py, in the  `draw_path` methods of `SimplePatchShadow` and `SimpleLineShadow`;
   * In lib/matplotlib/text.py, in the `draw` method of `Text`;
   * In lib/mpl_toolkits/axisartist/axis_artist.py, in the `draw` method of `BezierPath` and `Ticks`.
+
 Note that these do not necessarily rely on the fact that alpha is forced; this remains to be verified.
-* Comparison to other APIs (Cairo, Cocoa, Postscript, Windows?)
-* Alternatives to forced alpha.
+
+### Comparison to other APIs (Cairo, Cocoa, Postscript, Windows?)
+
+### Alternatives to forced alpha.
 
 Implementation
 --------------
