@@ -23,7 +23,48 @@ To set the transparency (alpha component) of a graphics context, either `gc.set_
 Detailed description
 --------------------
 
-### Current API definition of `gc.set_alpha` and `gc.set_foreground`
+### Current API definition
+
+In GraphicsContextBase, `set_alpha` is defined as follows:
+
+```python
+    def set_alpha(self, alpha):
+        """
+        Set the alpha value used for blending - not supported on all backends.
+        If ``alpha=None`` (the default), the alpha components of the
+        foreground and fill colors will be used to set their respective
+        transparencies (where applicable); otherwise, ``alpha`` will override
+        them.
+        """
+```
+
+while `set_foreground` is defined as
+
+```python
+    def set_foreground(self, fg, isRGBA=False):
+        """
+        Set the foreground color.  fg can be a MATLAB format string, a
+        html hex color string, an rgb or rgba unit tuple, or a float between 0
+        and 1.  In the latter case, grayscale is used.
+
+        If you know fg is rgba, set ``isRGBA=True`` for efficiency.
+        """
+```
+
+As a concrete example,
+```python
+a = 0.7
+rgba = (1, 0, 0, 0.5) # red, 50% transparent
+gc.set_alpha(a)
+gc.set_foreground(rgba, isRGBA=True)
+```
+results in an alpha value of 0.7 being used; the 0.5 in rgba is ignored. While this is a trivial example, cases where `gc.set_alpha` and `gc.set_foreground` appear in distant parts of the code (e.g. in different functions) it may not be obvious to the programmer that the alpha component of rgba is ignored.
+
+Note that if in a particular case the programmer wants `gc.set_alpha` to override the alpha component in rgba, then simply passing the first three components of rgba will achieve the desired effect:
+```python
+gc.set_alpha(a)
+gc.set_foreground(rgba[:3], isRGBA=True)
+```
 
 ### Actual usage of forced alpha in matplotlib
 
