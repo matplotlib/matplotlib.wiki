@@ -35,7 +35,7 @@ Calls to `gc.set_alpha` are made in:
   * In lib/matplotlib/text.py, in the `draw` method of `Text`;
   * In lib/mpl_toolkits/axisartist/axis_artist.py, in the `draw` method of `BezierPath` and `Ticks`.
 
-Note that these do not necessarily rely on the fact that alpha is forced; this remains to be verified.
+Note that these do not necessarily rely on the fact that `gc.set_alpha(alpha)` overrides `gc.set_foreground(rgba)`; this remains to be verified.
 
 ### Comparison to other APIs (Cairo, Cocoa, Postscript, Windows?)
 
