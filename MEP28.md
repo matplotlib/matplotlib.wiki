@@ -79,8 +79,6 @@ Calls to `gc.set_alpha` are made in:
 
 Note that these do not necessarily rely on the fact that `gc.set_alpha(alpha)` overrides `gc.set_foreground(rgba)`; this remains to be verified.
 
-### Comparison to other APIs (Cairo, Cocoa, Postscript, Windows?)
-
 ### Alternatives to forced alpha.
 
 Implementation
