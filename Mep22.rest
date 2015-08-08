@@ -1,0 +1,1 @@
+Moved do https://github.com/matplotlib/matplotlib/blob/master/doc/devel/MEP/MEP22.rst
