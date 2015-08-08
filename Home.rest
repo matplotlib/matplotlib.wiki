@@ -29,7 +29,7 @@ New MEPs should be created based on the [[MEPTemplate]].
 - *Proposed* [[MEP19]]: Improve continuous integration, nightly builds of code and docs
 - *Proposed* [[MEP20]]: Interactive gallery/examples
 - *Proposed* [[MEP21]]: Overhaul color handling
-- *Progress* [[Mep22]]: Separation of user interaction from Canvas and Toolbar
+- *Completed* [[Mep22]]: Separation of user interaction from Canvas and Toolbar
 - *Discussion* [[Mep23]]: Group several figures under the same FigureManager
 - *Discussion* [[MEP24]]: Negative values in polar plots
 - *Discussion* [[MEP25]]: Data Controller layer
