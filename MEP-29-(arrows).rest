@@ -1,0 +1,67 @@
+.. contents:: Table of Contents
+
+.. author:: David Stansby
+
+.. date:: 08/03/2017
+
+Abstract
+--------
+
+This is a proposal to reorganise the ability to plot individual arrows.
+
+Status
+------
+
+**Discussion**
+
+Detailed description
+--------------------
+
+Currently Matplotlib has many different functions available to users to plot individual arrows on figures. Much functionality is duplicated, and there is currently not one agreed function to carry out this task. The end goal of this proposal is to provide a single function for users to plot individual arrows, and then deprecate and eventually remove the current functions available.
+
+Arrow plotting requirements
+---------------------------
+Plotting arrows fall into two categories:
+
+- Arrows fixed in 'display space'
+- Arrows fixed in 'data space'
+
+Implementation
+--------------
+
+1. Decide on desired function name(s) and call signature(s) (includes whether to start from scratch or adapt a current function)
+2. Implement function(s)
+3. Deprecate old functions
+
+Backward compatibility
+----------------------
+
+Users may rely on a mixture of the current functions available. Eventually this proposal plans to remove the current functions after a suitable deprecation cycle.
+
+Current arrow plotting functions
+--------------------------------
+
+- `matplotlib.axes.Axes.arrow <http://matplotlib.org/api/_as_gen/matplotlib.axes.Axes.arrow.html?highlight=arrow#matplotlib.axes.Axes.arrow>`_ (uses FancyArrowPatch)
+- `matplotlib.axes.Axes.annotate <http://matplotlib.org/api/_as_gen/matplotlib.axes.Axes.annotate.html?highlight=arrow#matplotlib.axes.Axes.annotate>`_ (uses FancyArrowPatch)
+- `matplotlib.patches.Arrow <http://matplotlib.org/api/patches_api.html?highlight=arrow#matplotlib.patches.Arrow>`_
+- `matplotlib.patches.ArrowStyle <http://matplotlib.org/api/patches_api.html?highlight=arrow#matplotlib.patches.ArrowStyle>`_
+- `matplotlib.patches.FancyArrow <http://matplotlib.org/api/patches_api.html?highlight=arrow#matplotlib.patches.FancyArrow>`_
+- `matplotlib.patches.FancyArrowPatch <http://matplotlib.org/api/patches_api.html?highlight=arrow#matplotlib.patches.FancyArrowPatch>`_ (uses ArrowStyle)
+- `matplotlib.patches.YAArrow <http://matplotlib.org/api/patches_api.html?highlight=arrow#matplotlib.patches.YAArrow>`_
+
+Proposed arrow plotting functions
+---------------------------------
+It is proposed that the two functions listed below are kept and rewritten/fixed to become the two go-to functions for plotting single arrows:
+
+Display space - `matplotlib.patches.YAArrow <http://matplotlib.org/api/patches_api.html?highlight=arrow#matplotlib.patches.YAArrow>`_
+
+Data space - `matplotlib.patches.FancyArrowPatch <http://matplotlib.org/api/patches_api.html?highlight=arrow#matplotlib.patches.FancyArrowPatch>`_
+
+It is also proposed that FancyArrow and Axes.arrow are deprecated, as neither of the two above functions depends on them.
+
+Branches and Pull requests
+--------------------------
+
+Alternatives
+------------
+
