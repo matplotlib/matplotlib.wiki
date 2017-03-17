@@ -29,8 +29,8 @@ Plotting arrows fall into two categories:
 Implementation
 --------------
 
-1. Decide on desired function name(s) and call signature(s) (includes whether to start from scratch or adapt a current function)
-2. Implement function(s)
+1. Clean up FancyArrowPatch (maintain API)
+2. Simplify FancyArrowPatch implementation whilst retaining features (break API)
 3. Deprecate old functions
 
 Backward compatibility
