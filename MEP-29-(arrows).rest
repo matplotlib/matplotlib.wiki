@@ -30,7 +30,7 @@ Implementation
 --------------
 
 1. Clean up FancyArrowPatch (maintain API)
-2. Simplify FancyArrowPatch implementation whilst retaining features (break API)
+2. Modify matplotlib.axes.Axes.arrow to switch to FancyArrowPatch for drawing
 3. Deprecate old functions
 
 Backward compatibility
@@ -41,7 +41,7 @@ Users may rely on a mixture of the current functions available. Eventually this 
 Current arrow plotting functions
 --------------------------------
 
-- `matplotlib.axes.Axes.arrow <http://matplotlib.org/api/_as_gen/matplotlib.axes.Axes.arrow.html?highlight=arrow#matplotlib.axes.Axes.arrow>`_ (uses FancyArrowPatch)
+- `matplotlib.axes.Axes.arrow <http://matplotlib.org/api/_as_gen/matplotlib.axes.Axes.arrow.html?highlight=arrow#matplotlib.axes.Axes.arrow>`_ (uses FancyArrow)
 - `matplotlib.axes.Axes.annotate <http://matplotlib.org/api/_as_gen/matplotlib.axes.Axes.annotate.html?highlight=arrow#matplotlib.axes.Axes.annotate>`_ (uses FancyArrowPatch)
 - `matplotlib.patches.Arrow <http://matplotlib.org/api/patches_api.html?highlight=arrow#matplotlib.patches.Arrow>`_
 - `matplotlib.patches.ArrowStyle <http://matplotlib.org/api/patches_api.html?highlight=arrow#matplotlib.patches.ArrowStyle>`_
@@ -57,7 +57,7 @@ Display space - `matplotlib.patches.YAArrow <http://matplotlib.org/api/patches_a
 
 Data space - `matplotlib.patches.FancyArrowPatch <http://matplotlib.org/api/patches_api.html?highlight=arrow#matplotlib.patches.FancyArrowPatch>`_
 
-It is also proposed that FancyArrow and Axes.arrow are deprecated, as neither of the two above functions depends on them.
+It is also proposed that FancyArrow is deprecated, as neither of the two above functions depends on them.
 
 Branches and Pull requests
 --------------------------
