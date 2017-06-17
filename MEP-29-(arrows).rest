@@ -43,10 +43,10 @@ Current arrow plotting functions
 
 - `matplotlib.axes.Axes.arrow <http://matplotlib.org/api/_as_gen/matplotlib.axes.Axes.arrow.html?highlight=arrow#matplotlib.axes.Axes.arrow>`_ (uses FancyArrow)
 - `matplotlib.axes.Axes.annotate <http://matplotlib.org/api/_as_gen/matplotlib.axes.Axes.annotate.html?highlight=arrow#matplotlib.axes.Axes.annotate>`_ (uses FancyArrowPatch)
-- `matplotlib.patches.Arrow <http://matplotlib.org/api/patches_api.html?highlight=arrow#matplotlib.patches.Arrow>`_
-- `matplotlib.patches.ArrowStyle <http://matplotlib.org/api/patches_api.html?highlight=arrow#matplotlib.patches.ArrowStyle>`_
-- `matplotlib.patches.FancyArrow <http://matplotlib.org/api/patches_api.html?highlight=arrow#matplotlib.patches.FancyArrow>`_
 - `matplotlib.patches.FancyArrowPatch <http://matplotlib.org/api/patches_api.html?highlight=arrow#matplotlib.patches.FancyArrowPatch>`_ (uses ArrowStyle)
+- `matplotlib.patches.Arrow <http://matplotlib.org/api/patches_api.html?highlight=arrow#matplotlib.patches.Arrow>`_: All vertices of the patch are fixed in data space
+- `matplotlib.patches.ArrowStyle <http://matplotlib.org/api/patches_api.html?highlight=arrow#matplotlib.patches.ArrowStyle>`_: Head and tail location fixed in data space, head/tail shape/size fixed in display space
+- `matplotlib.patches.FancyArrow <http://matplotlib.org/api/patches_api.html?highlight=arrow#matplotlib.patches.FancyArrow>`_: All vertices of the patch are fixed in data space
 - `matplotlib.patches.YAArrow <http://matplotlib.org/api/patches_api.html?highlight=arrow#matplotlib.patches.YAArrow>`_
 
 Proposed arrow plotting functions
