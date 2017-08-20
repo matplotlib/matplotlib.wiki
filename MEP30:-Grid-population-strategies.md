@@ -1,8 +1,8 @@
-.. contents:: Table of Contents
+## Table of Contents:
 
-.. author:: Paul Ganssle
+**Author**: Paul Ganssle
 
-.. date:: August 20, 2017
+**Date**: August 20, 2017
 
 
 Status
