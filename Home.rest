@@ -37,8 +37,9 @@ New MEPs should be created based on the [[MEPTemplate]].
 - *Progress* `MEP27 <https://github.com/matplotlib/matplotlib/blob/b4660fcfef0526dedbb1d1f416d2880f51ef769e/doc/devel/MEP/MEP27.rst>`_: Backend Refactor (Gcf)
 - *Discussion* [[MEP28]]: Don't force alpha
 - *Discussion* [[MEP30|MEP30: Grid population strategies]]: Grid population strategies
-Meetings and Sprints
 - *Discussion* [[MEP31|MEP-31: dimension units handling]]: Dimension unit handling
+
+Meetings and Sprints
 --------------------
 
 Scipy 2013
