@@ -1,6 +1,8 @@
 # Matplotlib Ideas Page
 This is just a starting point. Your own ideas are most welcome. Please questions on [gitter](https://gitter.im/matplotlib/matplotlib?utm_source=share-link&utm_medium=link&utm_campaign=share-link)
 
+We are under the NumFocus umbrella, so please check [their offical gsoc page](https://github.com/numfocus/gsoc) for information on how to apply. 
+
 ## Improved Matplotlib pass through in GeoPandas
 
 [GeoPandas](http://geopandas.org/) allows users to work with geospatial data in Python by providing geospatial operations in Pandas and a high-level interface to multiple geometries to shapely. It also facilitates exploratory visualization of geospatial data via descartes and matplotlib. 
