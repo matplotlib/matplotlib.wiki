@@ -11,7 +11,7 @@ The visualization interface in geopandas is currently on the rough side; it gene
 
 | **Intensity** | **Involves** | **Mentors**                           |
 | ------------- | ------------ | ------------------------------------- |
-| Intermediate  | Python, GIS  | @story645, @jorisvandenbossche |
+| Intermediate  | Python, GIS  | [@story645](https://github.com/jorisvandenbossche), [@jorisvandenbossche](https://github.com/jorisvandenbossche), [@phobson](https://github.com/phobson) |
 
 **Technical details**
 This work will likely mostly be a matter of diagnosing failure points in the geopandas imshow and integrating support for features supported by matplotlib. For example:
