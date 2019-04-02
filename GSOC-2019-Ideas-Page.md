@@ -1,7 +1,7 @@
 # Matplotlib Ideas Page
 This is just a starting point. Your own ideas are most welcome. Please questions on [gitter](https://gitter.im/matplotlib/matplotlib?utm_source=share-link&utm_medium=link&utm_campaign=share-link)
 
-We are under the NumFocus umbrella, so please check [their offical gsoc page](https://github.com/numfocus/gsoc) for information on how to apply. 
+We are under the NumFocus umbrella, so please check [their offical gsoc page](https://github.com/numfocus/gsoc) for information on how to apply. We are not requiring a pull request to apply. 
 
 ## Improved Matplotlib pass through in GeoPandas
 
