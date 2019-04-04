@@ -20,6 +20,7 @@ This work will likely mostly be a matter of diagnosing failure points in the geo
 - adding support for [colorbar arguments](https://paper.dropbox.com/doc/Matplotlib-Ideas-Page--AZ~p44NEyfyedhMQQ89WggWYAQ-zMfdeMS0Valmbjir1N5qU)
 - customized legend markers for distinguishing points, lines and  polygons. 
 - support choropleth with column with missing values
+- other new [plotting](https://github.com/geopandas/geopandas/labels/plotting) features
 
 This project is in collaboration with geopandas, and it’s expected that tasks will also be solicited from them. There is also room for collaboration with [Pysal](https://github.com/pysal/pysal/wiki/Google-Summer-of-Code-2019#geovisualization-module) 
 
