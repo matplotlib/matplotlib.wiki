@@ -43,6 +43,7 @@ Image testing is a common tool for testing visualization libraries.  Matplotlib 
 
 related issue: [#18168](https://github.com/matplotlib/matplotlib/issues/18168#issuecomment-671825627)
 
+## Collaborations with other projects:
 
 ### ipycanvas backend 
 
