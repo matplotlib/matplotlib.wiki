@@ -50,3 +50,6 @@ Continue implementation of a backend which directly outputs to an html5 canvas.
 
 related issue: [ipycanvas/#179](https://github.com/martinRenou/ipycanvas/issues/179)
 
+### improve integration with geopandas
+Read about it on the [Geopandas GSOC page](https://github.com/geopandas/geopandas/wiki/Google-Summer-of-Code-2021#beautiful-maps-made-simple-a-static-plotting-project)
+
