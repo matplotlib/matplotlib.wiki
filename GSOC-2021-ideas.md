@@ -43,6 +43,14 @@ Image testing is a common tool for testing visualization libraries.  Matplotlib 
 
 related issue: [#18168](https://github.com/matplotlib/matplotlib/issues/18168#issuecomment-671825627)
 
+
+## image interpolation:
+  - we currently rely on Agg to do image interpolation and resampling.  This has pretty signifcant limitations as Agg only works on numbers between 0 and 1.
+  - project would consider re-implemmenting the sampling in python (numpy or using other image manipulation libraries) and/or our own C code.  
+ - scope: 
+    - well-defined as we have "working" implimentation to test against.  
+    - could be partial (i.e. just impliment some of the more popular interpolation routines, and track to those when possible, and the old routines when not
+
 ## Collaborations with other projects:
 
 ### ipycanvas backend 
