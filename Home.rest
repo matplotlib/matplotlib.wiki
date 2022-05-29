@@ -67,7 +67,6 @@ Key Project Pages
 -----------------
 
 - Primary Project website: http://matplotlib.org/
-- Online courses about matplotlib : https://skillcombo.com/
 
 Developer info
 --------------
