@@ -72,12 +72,10 @@ Related Issues/Prs: [topic: hatch](https://github.com/matplotlib/matplotlib/labe
 
 | **Project Length** | **Intensity** | **Category**     | **Involves**                                      |
 |--------------------|---------------|------------------|---------------------------------------------------|
-|      175-350 hours | Moderate      | Core development | Fixing bugs with Matplotlib's support for MathTeX |
+|          350 hours | Moderate      | Core development | Fixing bugs with Matplotlib's support for MathTeX |
 
 Representing text, and in particular mathematical expressions using LaTeX, are key parts of Matplotlib.
 This project is less about a single major contribution and more about smaller contributions which add up to much better support for MathTeX overall.
-
-Since the deliverables are smaller but many, a decent improvement could be made in a medium (175 hr) GSoC proposal, but there is enough total work for a larger (350 hr) GSoC proposal as well.
 
 #### Prerequisite Knowledge
 - Python programming
