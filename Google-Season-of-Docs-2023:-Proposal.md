@@ -78,7 +78,7 @@ _Encourage community members to sign up to help with specific tasks, for example
 
 ### Contact info
 
-Technical writers interested in working on this project should join the [#mpl-gsod room on gitter](https://matrix.to/#/#mpl-gsod:gitter.im). Please include links to your technical writing work or portfolio/résumé/CV.
+Technical writers interested in working on this project should send an email to [matplotlib-devel@python.org](https://mail.python.org/mailman/listinfo/matplotlib-devel). Please include links to your technical writing work or portfolio/résumé/CV. You can also join the [#mpl-gsod room on gitter](https://matrix.to/#/#mpl-gsod:gitter.im).
 
 ---
 
