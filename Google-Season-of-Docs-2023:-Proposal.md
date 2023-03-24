@@ -26,7 +26,7 @@ This project will:
 - Identify and mark entry points and learning paths for users navigating the documentation, focusing on discoverability.
 
 Deliverables:
-- Proposed tags for N% of the examples (either as pull requests or in a spreadsheet)
+- Proposed tags for 70% of the examples (either as pull requests or in a spreadsheet)
 - Guidelines for choosing tags for examples and proposing new tags, added to the writing documentation section of the docs
 - Stretch goal: Guidelines for writing and classifying examples based on results of the audit
 
