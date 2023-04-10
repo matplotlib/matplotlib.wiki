@@ -27,8 +27,8 @@ This project will:
 
 Deliverables:
 - Proposed tags for 70% of the examples (either as pull requests or in a spreadsheet)
-- Guidelines for choosing tags for examples and proposing new tags, added to the writing documentation section of the docs
-- Stretch goal: Guidelines for writing and classifying examples based on results of the audit
+- Guidelines for choosing tags for examples and for proposing new tags, added to the writing documentation section of the docs
+- Stretch goal: Guidelines for writing examples based on results of the audit
 
 Implementing the actual tags for each example (i.e. submitting pull requests with the necessary changes to the gallery) is a stretch goal, and the success of this project does not depend on the completion of this task. This implementation can be finalized by the Matplotlib team after the end of this project. 
 
@@ -78,7 +78,7 @@ _Encourage community members to sign up to help with specific tasks, for example
 
 ### Contact info
 
-Technical writers interested in working on this project should send an email to [matplotlib-gsod@googlegroups.com](mailto:matplotlib-gsod@googlegroups.com). Please include links to your technical writing work or portfolio/résumé/CV. You can also join the [#mpl-gsod room on gitter](https://matrix.to/#/#mpl-gsod:gitter.im).
+Technical writers interested in working on this project should send an email to [matplotlib-gsod@googlegroups.com](mailto:matplotlib-gsod@googlegroups.com) by **April 14th**. Please include links to your technical writing work or portfolio/résumé/CV. You can also join the [#mpl-gsod room on gitter](https://matrix.to/#/#mpl-gsod:gitter.im).
 
 ---
 
