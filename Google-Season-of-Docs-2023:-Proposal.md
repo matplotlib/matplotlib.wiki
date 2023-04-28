@@ -80,7 +80,9 @@ _Encourage community members to sign up to help with specific tasks, for example
 
 Technical writers interested in working on this project should send an email to [matplotlib-gsod@googlegroups.com](mailto:matplotlib-gsod@googlegroups.com) by **April 14th**. Please include links to your technical writing work or portfolio/résumé/CV. You can also join the [#mpl-gsod room on gitter](https://matrix.to/#/#mpl-gsod:gitter.im).
 
-Formal applications for the position must include a [statement of interest](https://developers.google.com/season-of-docs/docs/tech-writer-statement).
+Formal applications for the position must include a [statement of interest](https://developers.google.com/season-of-docs/docs/tech-writer-statement). 
+
+Must submit by APRIL 30, 2023 at 13:00 UTC
 
 ---
 
