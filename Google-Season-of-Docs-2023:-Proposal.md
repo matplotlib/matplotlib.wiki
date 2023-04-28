@@ -88,10 +88,12 @@ Formal applications for the position must include a [statement of interest](http
 
 - February 15, 2023 at 18:00 UTC
     Organizations can begin submitting applications to Google
-- **March 24, 2023 at 18:00 UTC**
+- March 24, 2023 at 18:00 UTC
     Deadline for organization applications
 - March 31, 2023 at 18:00 UTC
     Google publishes the list of accepted organizations
+- **APRIL 30, 2023 at 13:00 UTC**
+    Deadline for technical writers to submit their [Statements of Interest according to the Google template](https://developers.google.com/season-of-docs/docs/tech-writer-statement)
 - May 10, 2023 at 18:00 UTC
     Technical writer hiring deadline
 - March 31, 2023 - November 13, 2023
