@@ -82,7 +82,7 @@ Technical writers interested in working on this project should send an email to 
 
 Formal applications for the position must include a [statement of interest](https://developers.google.com/season-of-docs/docs/tech-writer-statement). 
 
-Must submit by APRIL 30, 2023 at 13:00 UTC
+~Must submit by APRIL 30, 2023 at 13:00 UTC~ Matplotlib has chosen its technical writer for GSoD 2023 - see the announcement here: https://discourse.matplotlib.org/t/gsod-writer-hired/23796
 
 ---
 
