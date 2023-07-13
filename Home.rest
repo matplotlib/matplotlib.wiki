@@ -1,14 +1,17 @@
 Developer Area
 ==============
 
-The matplotlib development calendar
------------------------------------
+Matplotlib calendar
+--------------------
 
-Important dates in matplotlib development are managed on a Google Calendar.  Use the links below to subscribe.
-  
-`XML <https://www.google.com/calendar/feeds/79hk8jhvlks8jn8ds4ri1e6q4g%40group.calendar.google.com/public/basic>`_, `iCal <https://www.google.com/calendar/ical/79hk8jhvlks8jn8ds4ri1e6q4g%40group.calendar.google.com/public/basic.ics>`_, `HTML <https://www.google.com/calendar/embed?src=79hk8jhvlks8jn8ds4ri1e6q4g%40group.calendar.google.com&ctz=America/New_York>`_.
+Our meeting schedule can be viewed at https://scientific-python.org/calendars
 
-matplotlib enhancement proposals (MEPs)
+Download/import: `.ics <https://scientific-python.org/calendars/matplotlib.ics>`_
+
+
+
+
+Matplotlib Enhancement Proposals (MEPs)
 ---------------------------------------
 
 MEPs are used to track the progress of larger changes to matplotlib that are not easily encapsulated into a single pull request.
@@ -23,12 +26,12 @@ New MEPs should be created as PRs into `the documentation <https://github.com/ma
 - *Discussion* [[MEP13]]: Use python properties
 - *Discussion* [[MEP14]]: Improve text handling
 - *Discussion* [[MEP15]]: Fix axis autoscaling when limits are specified for one axis only
-- *Proposed* [[MEP16]]: Constraint-based layout (continuation of #1109)
-- *Proposed* [[MEP17]]: Interactive tweaking of plots
-- *Proposed* [[MEP18]]: Plottable object interface
+- *Proposed* **MEP16**: Constraint-based layout (continuation of #1109)
+- *Proposed* **MEP17**: Interactive tweaking of plots
+- *Proposed* **MEP18**: Plottable object interface
 - *Proposed* [[MEP19]]: Improve continuous integration, nightly builds of code and docs
-- *Proposed* [[MEP20]]: Interactive gallery/examples
-- *Proposed* [[MEP21]]: Overhaul color handling
+- *Proposed* **MEP20**: Interactive gallery/examples
+- *Proposed* **MEP21**: Overhaul color handling
 - *Progress* [[Mep22]]: Separation of user interaction from Canvas and Toolbar
 - *Discussion* `MEP23 <https://github.com/matplotlib/matplotlib/blob/master/doc/devel/MEP/MEP23.rst>`_: Group several figures under the same FigureManager
 - *Discussion* [[MEP24]]: Negative values in polar plots
@@ -72,9 +75,5 @@ Developer info
 --------------
 
 Current merge policy:
-
-- So rst changes only go on v1.5.0-doc and we should manually rebuild the posted docs
-- Bug fixes go on v1.5.x just in case
-- Bug fixes plus style go on to v2.x
-- Master is fair game for anything at this point
-- And all those branches should be merged up regularly: V1.5.0-doc into v1.5.x into v2.x into master
+* [PR guide](https://matplotlib.org/devdocs/devel/coding_guide.html#summary-for-pull-request-reviewers)
+* [release guide](https://matplotlib.org/devdocs/devel/release_guide.html)
