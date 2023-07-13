@@ -69,11 +69,12 @@ Sub-Pages of this Wiki
 Key Project Pages
 -----------------
 
-- Primary Project website: http://matplotlib.org/
+- Primary Project website: http://matplotlib.org/ 
+- landing page managed at https://github.com/matplotlib/mpl-brochure-site 
+- sphinx theme managed at https://github.com/matplotlib/mpl-sphinx-theme
+- third party page managed at https://github.com/matplotlib/mpl-third-party
 
 Developer info
 --------------
-
-Current merge policy:
-* [PR guide](https://matplotlib.org/devdocs/devel/coding_guide.html#summary-for-pull-request-reviewers)
-* [release guide](https://matplotlib.org/devdocs/devel/release_guide.html)
+- `PR guide <https://matplotlib.org/devdocs/devel/coding_guide.html#summary-for-pull-request-reviewers>`_
+- `release guide <https://matplotlib.org/devdocs/devel/release_guide.html>`_
