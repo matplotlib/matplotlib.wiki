@@ -3,6 +3,7 @@
 ## Mentors
 
 - [Kyle Sunden](https://github.com/ksunden)
+- [Hannah Aizenman](https://github.com/story645)
 
 ## Project Ideas
 
@@ -48,3 +49,19 @@ Related Issues/Prs: [topic: hatch](https://github.com/matplotlib/matplotlib/labe
 #### Expected outcomes
 - A system for registering custom hatch patterns
 - An implementation (perhaps as an separate python package) of some domain specific hatch patterns
+
+### Visual Search 
+
+| **Project Length** | **Intensity** | **Category**   | **Involves**                                    |
+|--------------------|---------------|----------------|-------------------------------------------------|
+|          350 hours | Moderate      | Documentation  | Implementing image based search on gallery/docs |  
+
+
+Modeled on [Detexify](https://detexify.kirelabs.org/classify.html), the goal of this project is to implement image based search on the gallery. The motivation is to find examples of a visualization that a text based search may not reveal, often because Matplotlib may not use terms for the technique that the user is familiar with. This project is expected to have two phases - image file based search and then sketch based search-and the difficulty is primarily in implementing the search in an efficient manner. Likely this project will include implementing techniques from academic papers. 
+
+#### Prerequisite Knowledge
+- Python programming
+- Some experience with image processing and machine learning
+
+#### Expected outcomes
+- Image based search of documentation -> possibly implemented on separate page
