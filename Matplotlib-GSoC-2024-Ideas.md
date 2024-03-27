@@ -54,10 +54,13 @@ Related Issues/Prs: [topic: hatch](https://github.com/matplotlib/matplotlib/labe
 
 | **Project Length** | **Intensity** | **Category**   | **Involves**                                    |
 |--------------------|---------------|----------------|-------------------------------------------------|
-|          350 hours | Moderate      | Documentation  | Implementing image based search on gallery/docs |  
+|          350 hours | Moderate      | Infrastructure | Implementing image based search on gallery/docs |  
 
 
-Modeled on [Detexify](https://detexify.kirelabs.org/classify.html), the goal of this project is to implement image based search on the gallery. The motivation is to find examples of a visualization that a text based search may not reveal, often because Matplotlib may not use terms for the technique that the user is familiar with. This project is expected to have two phases - image file based search and then sketch based search-and the difficulty is primarily in implementing the search in an efficient manner. Likely this project will include implementing techniques from academic papers. 
+Modeled on [Detexify](https://detexify.kirelabs.org/classify.html), the goal of this project is to implement image based search on the gallery. The motivation is to find examples of a visualization that a text based search may not reveal, often because Matplotlib may not use terms for the technique that the user is familiar with. This project is expected to have two phases - image file based search and then sketch based search-and the difficulty is primarily in implementing the search in an efficient manner. Likely this project will include implementing techniques from academic papers. Ideally this project would integrate into sphinx-gallery and possibly be an extension of the sphinx-gallery [examples recommender system](https://github.com/sphinx-gallery/sphinx-gallery/pull/1125).
+
+
+
 
 #### Prerequisite Knowledge
 - Python programming
