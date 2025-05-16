@@ -16,7 +16,7 @@ Note: "ready for review" PRs may still need to have their baseline images update
 
   Prerequisite for [#29807](https://github.com/matplotlib/matplotlib/pull/29807), but also worthwhile in itself.
 
-  Breaks the usetex baseline images (which are few, so not really a problem).
+  Breaks the usetex baseline images (which are few, so not really a problem).  Would also need (not too onerous) adjustment if [#30059](https://github.com/matplotlib/matplotlib/pull/30059) goes in first.
 
 - [#30059](https://github.com/matplotlib/matplotlib/pull/30059): Drop the FT2Font intermediate buffer.
 
