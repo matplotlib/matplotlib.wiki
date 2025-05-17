@@ -20,7 +20,7 @@ Note: "ready for review" PRs may still need to have their baseline images update
 
 - [#30059](https://github.com/matplotlib/matplotlib/pull/30059): Drop the FT2Font intermediate buffer.
 
-  Status: almost ready for review (a small point regarding rendering of mathtext boxes still needs to be implemented).
+  Status: ready for review (baseline images need to be regenerated).
 
   Fixes subpixel text positioning ([#29551](https://github.com/matplotlib/matplotlib/pull/29551)) and should also fix some mathtext rendering issues ([#15313](https://github.com/matplotlib/matplotlib/issues/15313) and the "wiggly baseline" issue, TBC).
 
