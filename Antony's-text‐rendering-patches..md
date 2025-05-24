@@ -38,6 +38,6 @@ Note: "ready for review" PRs may still need to have their baseline images update
 
 -----
 
-- [#30044](https://github.com/matplotlib/matplotlib/pull/30044): Replace FT2Image by plain numpy arrays.
+- [Merged] ~~[#30044](https://github.com/matplotlib/matplotlib/pull/30044): Replace FT2Image by plain numpy arrays.~~
 
-  Essentially a (standalone) "maintenance" PR, can be reviewed and merged independently of the rest (may require some fairly easy rebases).
+  ~~Essentially a (standalone) "maintenance" PR, can be reviewed and merged independently of the rest (may require some fairly easy rebases).~~
