@@ -34,15 +34,16 @@ This project can be a medium to large project depending on the scope of work in 
 ### "overlay" layer API for interactive backends
 | **Project Length** | **Intensity** | **Category**   | **Involves**                                    |
 |--------------------|---------------|----------------|-------------------------------------------------|
-|                    |                |               |                                                 |
+|                    |                |               |  creating new API on the canvas                 |                                               |
 
+Integrate "native" gui overlays into the backend API to allow cross hairs and similar. Potentially experiment with new scheme for passing things into the backend using dataclasses as entry point to using the pattern in the backend. 
 
-Related Issues/Prs: 
+Related Issues/Prs: [#30515](https://github.com/matplotlib/matplotlib/issues/30515)
 
 
 #### Prerequisite Knowledge
 - Python programming
 
 #### Expected outcomes
-
+-  new crosshair tool in addition to Pan and Zoom.
 
