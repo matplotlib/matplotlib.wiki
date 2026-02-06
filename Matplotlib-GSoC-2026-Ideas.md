@@ -38,13 +38,18 @@ This project can be a medium to large project depending on the scope of work in 
 |--------------------|---------------|----------------|-------------------------------------------------|
 |                    |                |               |  creating new API on the canvas                 |                                               |
 
-Integrate "native" gui overlays into the backend API to allow cross hairs and similar. Potentially experiment with new scheme for passing things into the backend using dataclasses as entry point to using the pattern in the backend. 
+Responsive interaction with matplotlib figures is currently limited as any interactive element must be drawn as part of the figure, e.g. widgets.Cursor implements a cross hair cursor and requires expensive redraws of the figure. This project shall create an overlay layer that will be drawn on top of the figure image and can be redrawn independently based on user interaction. This layer will reside in the backend.
+
+The result should be at least a fast crosshair cursor that follows the mouse and is propagated to shared Axes. Further ideas and extensions are welcome.
+
+The project involves some fundamental architecture and API design. The overlay layer must maintain a simplified knowledge on the underlying figure (e.g. where are Axes located), it must store a logical representation of the overlayed elements in a backend-independent way and it must be able to render that information on top of the figure canvas.
 
 Related Issues/Prs: [#30515](https://github.com/matplotlib/matplotlib/issues/30515)
 
 
 #### Prerequisite Knowledge
 - Python programming
+- Experience with at least on GUI framework is beneficial
 
 #### Expected outcomes
 -  new crosshair tool in addition to Pan and Zoom.
