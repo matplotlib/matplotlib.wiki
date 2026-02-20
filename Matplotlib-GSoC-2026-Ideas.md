@@ -1,8 +1,8 @@
 ## Mentors
 
-- [Hannah Aizenman](https://github.com/story645)
-- [Elliott Sales de Andrade](https://github.com/QuLogic)
-- [Kyle Sunden](https://github.com/ksunden)
+- [Hannah Aizenman: @story645](https://github.com/story645)
+- [Elliott Sales de Andrade: @QuLogic](https://github.com/QuLogic)
+- [Kyle Sunden @ksunden](https://github.com/ksunden)
 
 
 ## Project Ideas
